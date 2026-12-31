@@ -1,4 +1,4 @@
-{{-- Garis waktu perjalanan lamaran. --}}
+{{-- Garis waktu perjalanan pendaftaran. --}}
 @props(['riwayat'])
 
 <ol class="jejak">

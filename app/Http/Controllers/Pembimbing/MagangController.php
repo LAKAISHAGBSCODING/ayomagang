@@ -22,7 +22,7 @@ class MagangController extends Controller
         return view('pembimbing.magang.index', [
             'magang' => Magang::where('status', $status)
                 ->unless($semua, fn ($q) => $q->where('pembimbing_id', $request->user()->id))
-                ->with(['peserta.profil', 'lowongan', 'pembimbing'])
+                ->with(['peserta.profil', 'pembimbing'])
                 ->orderBy('tanggal_selesai')->paginate(15)->withQueryString(),
             'status' => $status,
             'semua' => $semua,
@@ -33,7 +33,7 @@ class MagangController extends Controller
     {
         Gate::authorize('lihat', $magang);
 
-        $magang->load(['peserta.profil', 'lowongan', 'pembimbing', 'penilaian']);
+        $magang->load(['peserta.profil', 'pembimbing', 'penilaian']);
 
         return view('pembimbing.magang.show', [
             'magang' => $magang,

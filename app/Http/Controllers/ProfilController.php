@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProfilRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -22,18 +21,10 @@ class ProfilController extends Controller
         $user->update($request->safe()->only(['name', 'email', 'no_hp']));
 
         if ($user->isPeserta()) {
-            $data = $request->safe()->only(['kampus', 'jurusan', 'nim', 'tentang']);
+            $profil = $user->profil()->updateOrCreate([], $request->safe()->only(['kampus', 'jurusan', 'nim']));
 
             if ($request->hasFile('cv')) {
-                $cvLama = $user->profil?->cv_path;
-                $data['cv_path'] = $request->file('cv')->store('cv');
-            }
-
-            $user->profil()->updateOrCreate([], $data);
-
-            // CV lama baru dihapus setelah yang baru tersimpan.
-            if (isset($cvLama)) {
-                Storage::delete($cvLama);
+                $profil->gantiCv($request->file('cv'));
             }
         }
 

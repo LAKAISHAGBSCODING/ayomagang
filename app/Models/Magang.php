@@ -14,8 +14,7 @@ class Magang extends Model
     protected $table = 'magang';
 
     protected $fillable = [
-        'lamaran_id',
-        'lowongan_id',
+        'pendaftaran_id',
         'peserta_id',
         'pembimbing_id',
         'tanggal_mulai',
@@ -32,14 +31,9 @@ class Magang extends Model
         ];
     }
 
-    public function lamaran(): BelongsTo
+    public function pendaftaran(): BelongsTo
     {
-        return $this->belongsTo(Lamaran::class, 'lamaran_id');
-    }
-
-    public function lowongan(): BelongsTo
-    {
-        return $this->belongsTo(Lowongan::class, 'lowongan_id');
+        return $this->belongsTo(Pendaftaran::class, 'pendaftaran_id');
     }
 
     public function peserta(): BelongsTo

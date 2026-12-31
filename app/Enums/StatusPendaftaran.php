@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum StatusLamaran: string
+enum StatusPendaftaran: string
 {
     case Dikirim = 'dikirim';
     case Ditinjau = 'ditinjau';
@@ -43,7 +43,7 @@ enum StatusLamaran: string
     }
 
     /**
-     * Aturan alur lamaran: dari status ini boleh pindah ke mana saja.
+     * Aturan alur pendaftaran: dari status ini boleh pindah ke mana saja.
      *
      * Dikirim -> Ditinjau -> Wawancara -> Diterima / Ditolak
      * Tahap tengah boleh dilewati, tetapi tidak boleh mundur.

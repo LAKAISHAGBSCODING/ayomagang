@@ -17,6 +17,9 @@ class Instansi extends Model
         'alamat',
         'website',
         'deskripsi',
+        'is_pendaftaran_buka',
+        'syarat',
+        'maks_anggota',
         'latitude',
         'longitude',
         'radius_meter',
@@ -30,6 +33,7 @@ class Instansi extends Model
     protected function casts(): array
     {
         return [
+            'is_pendaftaran_buka' => 'boolean',
             'latitude' => 'float',
             'longitude' => 'float',
             'hari_kerja' => 'array',

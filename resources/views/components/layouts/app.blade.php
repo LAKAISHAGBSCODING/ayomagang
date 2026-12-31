@@ -7,15 +7,14 @@
     $menu = match ($user->role->value) {
         'peserta' => [
             ['peserta.dashboard', 'Beranda', 'rumah', 'peserta.dashboard'],
-            ['peserta.lamaran.index', 'Lamaran', 'berkas', 'peserta.lamaran.*'],
+            ['peserta.pendaftaran.index', 'Pendaftaran', 'berkas', 'peserta.pendaftaran.*'],
             ['peserta.absensi.index', 'Absen', 'absen', 'peserta.absensi.*'],
             ['peserta.logbook.index', 'Logbook', 'buku', 'peserta.logbook.*'],
             ['peserta.magang.index', 'Magang', 'topi', 'peserta.magang.*'],
         ],
         'pembimbing' => [
             ['pembimbing.dashboard', 'Beranda', 'rumah', 'pembimbing.dashboard'],
-            ['pembimbing.lowongan.index', 'Lowongan', 'koper', 'pembimbing.lowongan.*'],
-            ['pembimbing.lamaran.index', 'Pelamar', 'berkas', 'pembimbing.lamaran.*'],
+            ['pembimbing.pendaftaran.index', 'Pendaftar', 'berkas', 'pembimbing.pendaftaran.*'],
             ['pembimbing.magang.index', 'Magang', 'topi', 'pembimbing.magang.*'],
         ],
         'admin' => [
@@ -39,9 +38,6 @@
                     <x-ikon :nama="$ikon" /> {{ $label }}
                 </a>
             @endforeach
-            @if ($user->isPeserta())
-                <a href="{{ route('lowongan.index') }}" class="menu-samping"><x-ikon nama="cari" /> Cari lowongan</a>
-            @endif
         </nav>
 
         <div class="mt-auto grid gap-1">

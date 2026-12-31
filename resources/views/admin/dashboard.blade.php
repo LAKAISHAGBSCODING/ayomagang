@@ -10,7 +10,7 @@
         <a href="{{ route('admin.tim.index') }}" class="tombol tombol-polos">Kelola</a>
     </div>
     @if ($tim->isEmpty())
-        <x-kosong ikon="orang" judul="Belum ada pembimbing">Lowongan baru bisa dibuka setelah ada pembimbing.
+        <x-kosong ikon="orang" judul="Belum ada pembimbing">Pendaftar baru bisa diseleksi setelah ada pembimbing.
             <x-slot:aksi><a href="{{ route('admin.tim.index') }}" class="tombol tombol-utama mt-3">Tambah pembimbing</a></x-slot:aksi></x-kosong>
     @else
         <ul class="daftar">

@@ -19,7 +19,7 @@ class MagangController extends Controller
     {
         return view('admin.magang', [
             'magang' => Magang::where('status', StatusMagang::Aktif)
-                ->with(['peserta.profil', 'lowongan', 'pembimbing'])
+                ->with(['peserta.profil', 'pembimbing'])
                 ->orderBy('tanggal_selesai')->paginate(20),
             'tim' => User::pembimbingAktif()->get(),
         ]);

@@ -111,7 +111,7 @@ class MagangTest extends TestCase
         $this->put(route('peserta.logbook.update', $logbook), ['tanggal' => '2027-02-01', 'judul' => 'Ubah', 'kegiatan' => str_repeat('kerja ', 5)])->assertForbidden();
         $this->post(route('peserta.ulasan.store', $magang), ['rating' => 5, 'isi' => str_repeat('bagus ', 5), 'is_anonim' => 1])->assertSessionHasNoErrors();
 
-        $this->get(route('tentang'))->assertSee('Alumni magang')->assertDontSee($peserta->name.',');
+        $this->get(route('beranda'))->assertSee('Alumni magang')->assertDontSee($peserta->name.',');
     }
 
     public function test_hanya_pembimbing_yang_ditugaskan_bisa_menilai(): void

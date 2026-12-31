@@ -2,21 +2,13 @@
     <section class="wadah pt-6 sm:pt-10">
         <div class="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2.25rem] bg-biru px-5 py-10 text-white sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:px-14 lg:py-16">
             <div>
-                <h1 class="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">Magang di {{ $instansi->nama }}, dari lamar sampai selesai.</h1>
-                <p class="mt-4 max-w-md text-lg text-white/90">Lamar, absen, isi logbook, dan terima nilai tanpa kertas.</p>
+                <h1 class="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">Magang di {{ $instansi->nama }}, dari daftar sampai selesai.</h1>
+                <p class="mt-4 max-w-md text-lg text-white/90">Daftar, absen, isi logbook, dan terima nilai tanpa kertas.</p>
 
-                <form action="{{ route('lowongan.index') }}" class="mt-8 flex max-w-lg items-center gap-2 rounded-full bg-white p-1.5 pl-5 text-tinta" role="search">
-                    <x-ikon nama="cari" class="text-redup" />
-                    <input name="cari" type="search" aria-label="Cari lowongan" placeholder="Posisi atau bidang" class="min-h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-redup">
-                    <button class="tombol tombol-utama">Cari</button>
-                </form>
-
-                @if ($bidang->isNotEmpty())
-                    <ul class="mt-5 flex flex-wrap gap-2">
-                        @foreach ($bidang->take(4) as $nama => $total)
-                            <li><a href="{{ route('lowongan.index', ['bidang' => $nama]) }}" class="inline-flex min-h-10 items-center rounded-full bg-white/15 px-4 text-sm font-medium transition-colors hover:bg-white/25">{{ $nama }}</a></li>
-                        @endforeach
-                    </ul>
+                @if ($instansi->is_pendaftaran_buka)
+                    <a href="{{ auth()->check() ? route('dashboard') : route('daftar') }}" class="tombol tombol-abu tombol-besar mt-8">{{ auth()->check() ? 'Buka dashboard' : 'Daftar magang' }}</a>
+                @else
+                    <p class="mt-8 inline-flex min-h-11 items-center rounded-full bg-white/15 px-5 font-medium">Pendaftaran sedang ditutup</p>
                 @endif
             </div>
 
@@ -24,7 +16,7 @@
             <div class="mx-auto grid w-full max-w-sm grid-cols-2 gap-3 text-tinta" aria-hidden="true">
                 <div class="kartu col-span-2 flex items-center gap-5 p-5">
                     <x-cincin :persen="47" label="Contoh"><span class="text-2xl font-bold tracking-tight">42</span><span class="block text-xs text-redup">dari 90 hari</span></x-cincin>
-                    <div><p class="text-sm text-redup">Magang berjalan</p><p class="font-semibold leading-snug">UI Designer</p><p class="mt-2"><x-lencana warna="hijau">Sudah absen</x-lencana></p></div>
+                    <div><p class="text-sm text-redup">Magang berjalan</p><p class="font-semibold leading-snug">Tinggal 48 hari</p><p class="mt-2"><x-lencana warna="hijau">Sudah absen</x-lencana></p></div>
                 </div>
                 <div class="kartu grid aspect-square content-between p-5">
                     <x-ikon nama="absen" class="size-8 text-biru" />
@@ -39,27 +31,13 @@
     </section>
 
     <section class="wadah pt-14">
-        <div class="mb-5 flex items-end justify-between gap-4">
-            <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Lowongan terbaru</h2>
-            <a href="{{ route('lowongan.index') }}" class="tombol tombol-polos">Lihat semua ({{ $jumlah }})</a>
-        </div>
-        @if ($lowongan->isEmpty())
-            <x-kosong ikon="koper" judul="Belum ada lowongan">Lowongan muncul di sini setelah dibuka.</x-kosong>
-        @else
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($lowongan as $item) <x-kartu-lowongan :lowongan="$item" /> @endforeach
-            </div>
-        @endif
-    </section>
-
-    <section class="wadah pt-14">
         <h2 class="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">Alurnya begini</h2>
         <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
-                ['kirim', 'Lamar', 'Pilih posisi, lalu lamar sendiri atau bareng teman satu kelompok.'],
-                ['jam', 'Seleksi', 'Pantau lamaranmu sudah sampai tahap mana, termasuk jadwal wawancara.'],
+                ['kirim', 'Daftar', 'Isi satu formulir, sendiri atau bareng teman satu kelompok.'],
+                ['jam', 'Seleksi', 'Pantau pendaftaranmu sudah sampai tahap mana.'],
                 ['absen', 'Jalani', 'Absen lewat HP dan catat kegiatan harian di logbook.'],
-                ['nilai', 'Selesai', 'Terima nilai, lalu unduh absen dan logbook jadi satu laporan.'],
+                ['nilai', 'Selesai', 'Terima nilai, lalu unduh laporannya.'],
             ] as $nomor => [$ikon, $judul, $isi])
                 <li class="kartu p-6">
                     <x-ikon :nama="$ikon" class="size-7 text-biru" />
@@ -70,13 +48,43 @@
         </ol>
     </section>
 
-    <section class="wadah pt-4">
-        <div class="kartu flex flex-wrap items-center gap-5 p-7 sm:p-9">
-            <div class="min-w-60 flex-1">
-                <h2 class="text-2xl font-bold tracking-tight">Tentang {{ $instansi->nama }}</h2>
-                <p class="mt-2 max-w-[65ch] text-redup">{{ Str::limit($instansi->deskripsi, 180) }}</p>
-            </div>
-            <a href="{{ route('tentang') }}" class="tombol tombol-lembut">Baca selengkapnya</a>
+    <section class="wadah grid items-start gap-4 pt-14 md:grid-cols-2">
+        <div class="kartu p-7 sm:p-9">
+            <h2 class="text-2xl font-bold tracking-tight">Tentang {{ $instansi->nama }}</h2>
+            <p class="mt-3 whitespace-pre-line leading-relaxed">{{ $instansi->deskripsi }}</p>
+            <p class="mt-5 flex items-start gap-2 text-redup"><x-ikon nama="lokasi" /> {{ $instansi->alamat }}, {{ $instansi->kota }}</p>
+            @if ($instansi->website)
+                <a href="{{ $instansi->website }}" rel="nofollow noopener" target="_blank" class="mt-1 inline-flex min-h-11 items-center gap-2 font-medium text-biru"><x-ikon nama="link" /> {{ parse_url($instansi->website, PHP_URL_HOST) }}</a>
+            @endif
         </div>
+        @if ($instansi->syarat)
+            <div class="kartu p-7 sm:p-9">
+                <h2 class="text-2xl font-bold tracking-tight">Syarat pendaftaran</h2>
+                <ul class="mt-4 grid gap-3">
+                    {{-- Satu baris di menu Instansi menjadi satu poin di sini. --}}
+                    @foreach (array_filter(array_map('trim', explode("\n", $instansi->syarat))) as $syarat)
+                        <li class="flex gap-3"><x-ikon nama="cek" class="mt-0.5 text-biru" /> {{ $syarat }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
     </section>
+
+    @if ($ulasan->isNotEmpty())
+        <section class="wadah pt-14">
+            <div class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Kata alumni magang</h2>
+                <span class="flex items-center gap-2 font-medium"><x-bintang :nilai="$rating" /> {{ number_format($rating, 1, ',') }}</span>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+                @foreach ($ulasan as $item)
+                    <article class="kartu p-6">
+                        <x-bintang :nilai="$item->rating" />
+                        <p class="mt-3 whitespace-pre-line leading-relaxed">{{ $item->isi }}</p>
+                        <p class="mt-4 text-sm text-redup">{{ $item->namaPenulis() }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-layouts.publik>

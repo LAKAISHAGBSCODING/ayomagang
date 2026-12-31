@@ -2,20 +2,19 @@
 
 namespace App\Models;
 
-use App\Enums\StatusLamaran;
+use App\Enums\StatusPendaftaran;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Proses seleksi. Setelah diterima, datanya dilanjutkan oleh model Magang. */
-class Lamaran extends Model
+class Pendaftaran extends Model
 {
-    protected $table = 'lamaran';
+    protected $table = 'pendaftaran';
 
     protected $fillable = [
         'kode',
-        'lowongan_id',
         'ketua_id',
         'motivasi',
         'tanggal_mulai',
@@ -30,16 +29,11 @@ class Lamaran extends Model
     protected function casts(): array
     {
         return [
-            'status' => StatusLamaran::class,
+            'status' => StatusPendaftaran::class,
             'tanggal_mulai' => 'date',
             'tanggal_selesai' => 'date',
             'wawancara_pada' => 'datetime',
         ];
-    }
-
-    public function lowongan(): BelongsTo
-    {
-        return $this->belongsTo(Lowongan::class, 'lowongan_id');
     }
 
     public function ketua(): BelongsTo
@@ -49,20 +43,20 @@ class Lamaran extends Model
 
     public function anggota(): HasMany
     {
-        return $this->hasMany(AnggotaLamaran::class, 'lamaran_id');
+        return $this->hasMany(AnggotaPendaftaran::class, 'pendaftaran_id');
     }
 
     public function riwayat(): HasMany
     {
-        return $this->hasMany(RiwayatLamaran::class, 'lamaran_id')->orderBy('id');
+        return $this->hasMany(RiwayatPendaftaran::class, 'pendaftaran_id')->orderBy('id');
     }
 
     public function magang(): HasMany
     {
-        return $this->hasMany(Magang::class, 'lamaran_id');
+        return $this->hasMany(Magang::class, 'pendaftaran_id');
     }
 
-    /** Lamaran yang diikuti seorang peserta, sebagai ketua maupun anggota. */
+    /** Pendaftaran yang diikuti seorang peserta, sebagai ketua maupun anggota. */
     public function scopeMilikPeserta(Builder $query, User $user): void
     {
         $query->whereHas('anggota', fn (Builder $q) => $q->where('user_id', $user->id));

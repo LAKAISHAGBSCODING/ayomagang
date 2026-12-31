@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use App\Enums\StatusLamaran;
+use App\Enums\StatusPendaftaran;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** Catatan setiap perubahan status, dipakai untuk fitur lacak lamaran. */
-class RiwayatLamaran extends Model
+/** Catatan setiap perubahan status, dipakai untuk fitur lacak pendaftaran. */
+class RiwayatPendaftaran extends Model
 {
-    protected $table = 'riwayat_lamaran';
+    protected $table = 'riwayat_pendaftaran';
 
     protected $fillable = [
-        'lamaran_id',
+        'pendaftaran_id',
         'user_id',
         'status',
         'catatan',
@@ -21,13 +21,13 @@ class RiwayatLamaran extends Model
     protected function casts(): array
     {
         return [
-            'status' => StatusLamaran::class,
+            'status' => StatusPendaftaran::class,
         ];
     }
 
-    public function lamaran(): BelongsTo
+    public function pendaftaran(): BelongsTo
     {
-        return $this->belongsTo(Lamaran::class, 'lamaran_id');
+        return $this->belongsTo(Pendaftaran::class, 'pendaftaran_id');
     }
 
     public function user(): BelongsTo

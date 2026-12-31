@@ -26,7 +26,7 @@ class DaftarController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('profil.edit')
-            ->with('sukses', 'Akun jadi. Lengkapi profil dan CV supaya bisa melamar.');
+        return redirect()->route('peserta.pendaftaran.create')
+            ->with('sukses', 'Akun jadi. Sekarang isi formulir pendaftarannya.');
     }
 }

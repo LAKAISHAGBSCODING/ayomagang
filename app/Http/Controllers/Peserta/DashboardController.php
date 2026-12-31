@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Peserta;
 
 use App\Enums\Konfirmasi;
-use App\Enums\StatusLamaran;
+use App\Enums\StatusPendaftaran;
 use App\Http\Controllers\Controller;
-use App\Models\Lamaran;
+use App\Models\Pendaftaran;
 use App\Services\AbsensiService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,7 +15,7 @@ class DashboardController extends Controller
     public function __invoke(Request $request, AbsensiService $absensiService): View
     {
         $user = $request->user()->load('profil');
-        $magang = $user->magangAktif()?->load(['lowongan', 'pembimbing']);
+        $magang = $user->magangAktif()?->load('pembimbing');
 
         return view('peserta.dashboard', [
             'user' => $user,
@@ -24,11 +24,11 @@ class DashboardController extends Controller
             'rekap' => $magang ? $absensiService->rekap($magang) : null,
             'logbookHariIni' => $magang?->logbook()->whereDate('tanggal', today())->first(),
             'jumlahLogbook' => $magang?->logbook()->count() ?? 0,
-            'lamaran' => Lamaran::milikPeserta($user)->whereIn('status', StatusLamaran::yangBerjalan())
-                ->with('lowongan')->latest()->limit(5)->get(),
-            'ajakan' => Lamaran::whereIn('status', StatusLamaran::yangBerjalan())
+            'pendaftaran' => Pendaftaran::milikPeserta($user)->whereIn('status', StatusPendaftaran::yangBerjalan())
+                ->latest()->limit(5)->get(),
+            'ajakan' => Pendaftaran::whereIn('status', StatusPendaftaran::yangBerjalan())
                 ->whereHas('anggota', fn ($q) => $q->where('user_id', $user->id)->where('konfirmasi', Konfirmasi::Menunggu))
-                ->with(['lowongan', 'ketua'])->get(),
+                ->with('ketua')->get(),
         ]);
     }
 }

@@ -11,7 +11,7 @@ class InstansiTest extends TestCase
 {
     public function test_admin_mengubah_data_instansi(): void
     {
-        $data = ['nama' => 'Instansi Baru', 'bidang' => 'Teknologi', 'kota' => 'Bogor', 'alamat' => 'Jalan A', 'deskripsi' => str_repeat('Tentang kami. ', 5)];
+        $data = ['nama' => 'Instansi Baru', 'bidang' => 'Teknologi', 'kota' => 'Bogor', 'alamat' => 'Jalan A', 'deskripsi' => str_repeat('Tentang kami. ', 5), 'is_pendaftaran_buka' => 1, 'maks_anggota' => 3];
 
         $this->actingAs($this->buatUser(Role::Pembimbing))->put(route('admin.instansi.update'), $data)->assertForbidden();
         $this->actingAs($this->buatUser(Role::Admin))->put(route('admin.instansi.update'), $data)->assertSessionHasNoErrors();
@@ -47,24 +47,13 @@ class InstansiTest extends TestCase
         $this->assertSame([2], Instansi::sole()->hari_wfh);
     }
 
-    public function test_peserta_tidak_bisa_mengelola_lowongan(): void
+    public function test_pendaftaran_bisa_ditutup(): void
     {
-        $lowongan = $this->buatLowongan();
+        Instansi::utama()->update(['is_pendaftaran_buka' => false]);
+        $peserta = $this->buatPeserta();
 
-        $this->actingAs($this->buatPeserta())->get(route('pembimbing.lowongan.edit', $lowongan))->assertForbidden();
-        $this->delete(route('pembimbing.lowongan.destroy', $lowongan))->assertForbidden();
-    }
-
-    public function test_saringan_lowongan(): void
-    {
-        $this->buatLowongan(['judul' => 'Posisi Dibayar', 'uang_saku' => 500000]);
-        $this->buatLowongan(['judul' => 'Posisi Gratis', 'bidang' => 'Desain']);
-        $this->buatLowongan(['judul' => 'Masih Draf', 'status' => 'draf']);
-        $this->buatLowongan(['judul' => 'Sudah Lewat', 'batas_lamar' => today()->subDay()]);
-
-        $this->get('/lowongan')->assertSee('Posisi Dibayar')->assertSee('Posisi Gratis')->assertDontSee('Masih Draf')->assertDontSee('Sudah Lewat');
-        $this->get('/lowongan?dibayar=1')->assertSee('Posisi Dibayar')->assertDontSee('Posisi Gratis');
-        $this->get('/lowongan?bidang=Desain')->assertDontSee('Posisi Dibayar')->assertSee('Posisi Gratis');
-        $this->get('/lowongan?cari=gratis')->assertDontSee('Posisi Dibayar')->assertSee('Posisi Gratis');
+        $this->get('/')->assertSee('Pendaftaran sedang ditutup');
+        $this->actingAs($peserta)->get(route('peserta.pendaftaran.create'))->assertSee('Pendaftaran sedang ditutup');
+        $this->post(route('peserta.pendaftaran.store'), $this->isiPendaftaran())->assertForbidden();
     }
 }

@@ -10,8 +10,7 @@ return new class extends Migration
     {
         Schema::create('magang', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('lamaran_id')->constrained('lamaran')->restrictOnDelete();
-            $table->foreignId('lowongan_id')->constrained('lowongan')->restrictOnDelete();
+            $table->foreignId('pendaftaran_id')->constrained('pendaftaran')->restrictOnDelete();
             $table->foreignId('peserta_id')->constrained('users')->restrictOnDelete();
             $table->foreignId('pembimbing_id')->constrained('users')->restrictOnDelete();
             $table->date('tanggal_mulai');
@@ -19,7 +18,7 @@ return new class extends Migration
             $table->string('status', 20)->default('aktif')->index();
             $table->timestamps();
 
-            $table->unique(['lamaran_id', 'peserta_id']);
+            $table->unique(['pendaftaran_id', 'peserta_id']);
         });
     }
 

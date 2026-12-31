@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\Role;
-use App\Enums\StatusLamaran;
+use App\Enums\StatusPendaftaran;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -13,7 +13,7 @@ class SeleksiRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', Rule::enum(StatusLamaran::class)->except(StatusLamaran::Dibatalkan)],
+            'status' => ['required', Rule::enum(StatusPendaftaran::class)->except(StatusPendaftaran::Dibatalkan)],
             'catatan' => ['nullable', 'required_if:status,ditolak', 'string', 'max:500'],
             'wawancara_pada' => ['nullable', 'required_if:status,wawancara', 'date', 'after:now'],
             'wawancara_tempat' => ['nullable', 'required_if:status,wawancara', 'string', 'max:255'],

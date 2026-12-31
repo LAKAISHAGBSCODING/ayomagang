@@ -1,14 +1,14 @@
 # ayomagang
 
-Web magang open source untuk satu instansi. Peserta mencari lowongan, melamar, absen, dan mengisi logbook. Pembimbing menyeleksi, membimbing, dan memberi nilai. Admin mengatur data instansi dan tim pembimbing.
+Web magang open source untuk satu instansi. Peserta mendaftar, absen, dan mengisi logbook. Pembimbing menyeleksi, membimbing, dan memberi nilai. Admin mengatur data instansi dan tim pembimbing.
 
 ## Fitur
 
 | Peserta | Pembimbing | Admin |
 |---|---|---|
-| Cari dan saring lowongan | Kelola lowongan | Atur data instansi |
-| Lamar sendiri atau berkelompok | Seleksi dan jadwal wawancara | Atur lokasi, jam, dan hari WFH |
-| Lacak status lamaran | Pantau absen, komentari logbook | Tambah pembimbing dan pindahkan bimbingan |
+| Daftar sendiri atau berkelompok | Seleksi dan jadwal wawancara | Atur data instansi, buka/tutup pendaftaran |
+| Lihat syarat dan alur magang | Terima, lalu tentukan pembimbing | Atur lokasi, jam, dan hari WFH |
+| Lacak status pendaftaran | Pantau absen, komentari logbook | Tambah pembimbing dan pindahkan bimbingan |
 | Absen dengan kamera dan lokasi | Beri nilai | Kelola pengguna |
 | Logbook, nilai, laporan PDF | | Moderasi ulasan |
 | Ulas tempat magang | | |
@@ -57,7 +57,7 @@ Semua password-nya `password`.
 | Role | Email | Isi |
 |---|---|---|
 | Admin | admin@example.com | Mengatur instansi "iPhone Dev" (contoh) |
-| Pembimbing | rina@example.com | Ada pelamar baru dan jadwal wawancara |
+| Pembimbing | rina@example.com | Ada pendaftar baru dan jadwal wawancara |
 | Pembimbing | hendra@example.com | Sedang membimbing satu peserta |
 | Peserta | sari@example.com | Sedang magang |
 | Peserta | yoga@example.com | Diajak masuk satu kelompok |

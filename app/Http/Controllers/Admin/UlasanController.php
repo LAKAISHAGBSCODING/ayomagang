@@ -12,7 +12,7 @@ class UlasanController extends Controller
     public function index(): View
     {
         return view('admin.ulasan', [
-            'ulasan' => Ulasan::with(['magang.peserta', 'magang.lowongan'])->latest()->paginate(20),
+            'ulasan' => Ulasan::with('magang.peserta')->latest()->paginate(20),
         ]);
     }
 

@@ -6,8 +6,8 @@
     <section class="kartu mb-5 flex flex-wrap items-center gap-6 p-6">
         <x-cincin :persen="$rekap['persen']" warna="var(--color-hijau)" label="Kehadiran" class="size-24"><span class="text-xl font-bold tabular-nums">{{ $rekap['persen'] }}%</span></x-cincin>
         <div class="min-w-52 flex-1">
-            <p class="text-lg font-bold tracking-tight">{{ $magang->lowongan->judul }} <x-lencana :status="$magang->status" class="ml-1 align-middle" /></p>
-            <p class="text-redup">{{ collect([$magang->peserta->profil?->jurusan, $magang->peserta->profil?->kampus])->filter()->implode(', ') }}<br>{{ $magang->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $magang->tanggal_selesai->translatedFormat('j M Y') }}</p>
+            <p class="text-lg font-bold tracking-tight">{{ $magang->peserta->profil?->kampus ?? 'Peserta magang' }} <x-lencana :status="$magang->status" class="ml-1 align-middle" /></p>
+            <p class="text-redup">{{ $magang->peserta->profil?->jurusan }}<br>{{ $magang->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $magang->tanggal_selesai->translatedFormat('j M Y') }}</p>
         </div>
         <p><span class="block text-sm text-redup">Pembimbing</span>{{ $magang->pembimbing->name }}</p>
     </section>

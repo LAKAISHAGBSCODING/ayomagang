@@ -13,7 +13,7 @@ Route -> Middleware -> Request -> Controller -> (Service) -> Model -> View
 | Request | Memeriksa isian form | `app/Http/Requests` |
 | Policy | Memeriksa kepemilikan: apakah data ini boleh dibuka orang ini? | `app/Policies` |
 | Controller | Mengatur jalannya, dibuat pendek | `app/Http/Controllers` |
-| Service | Aturan yang panjang (absen, lamaran) | `app/Services` |
+| Service | Aturan yang panjang (absen, pendaftaran) | `app/Services` |
 | Model | Tabel dan relasinya | `app/Models` |
 | Enum | Daftar status yang sah | `app/Enums` |
 | View | Tampilan | `resources/views` |
@@ -25,12 +25,11 @@ Route -> Middleware -> Request -> Controller -> (Service) -> Model -> View
 ```mermaid
 erDiagram
     users ||--o| profil_peserta : "punya"
-    users ||--o{ lowongan : "membuat"
     users ||--o{ magang : "membimbing"
-    lowongan ||--o{ lamaran : "menerima"
-    lamaran ||--o{ anggota_lamaran : "berisi"
-    lamaran ||--o{ riwayat_lamaran : "mencatat"
-    lamaran ||--o{ magang : "menjadi"
+    users ||--o{ pendaftaran : "mengirim"
+    pendaftaran ||--o{ anggota_pendaftaran : "berisi"
+    pendaftaran ||--o{ riwayat_pendaftaran : "mencatat"
+    pendaftaran ||--o{ magang : "menjadi"
     magang ||--o{ absensi : "punya"
     magang ||--o{ logbook : "punya"
     logbook ||--o{ komentar_logbook : "punya"
@@ -40,7 +39,7 @@ erDiagram
 
 Tabel `instansi` berdiri sendiri dan selalu berisi satu baris: nama, alamat, dan aturan absen.
 
-`lamaran` adalah proses seleksi. `magang` baru dibuat setelah diterima, satu baris per orang. Absen, logbook, dan nilai menempel ke `magang`.
+`pendaftaran` adalah proses seleksi. `magang` baru dibuat setelah diterima, satu baris per orang. Absen, logbook, dan nilai menempel ke `magang`.
 
 ## Contoh lengkap: absen masuk
 
@@ -59,25 +58,24 @@ Buka filenya satu per satu sesuai urutan ini.
 |---|---|---|---|
 | 1 | Login dan role | `Auth/MasukController`, `CekRole` | Session, middleware |
 | 2 | Instansi dan tim | `Admin/InstansiController`, `Admin/TimController`, `Instansi::utama` | Tabel satu baris, form edit |
-| 3 | Lowongan | `Pembimbing/LowonganController`, `Lowongan::scopeSaring` | CRUD, scope, pencarian |
-| 4 | Lamaran | `Peserta/LamaranController`, `LamaranService::kirim` | Upload file, transaction |
-| 5 | Seleksi | `Pembimbing/LamaranController`, `StatusLamaran::bisaPindahKe` | Alur status, policy, lock |
-| 6 | Absen | `Peserta/AbsensiController`, `AbsensiService` | Service, tanggal, jarak |
-| 7 | Logbook | `Peserta/LogbookController`, `KomentarLogbookController` | CRUD, one-to-many |
-| 8 | Nilai dan laporan | `PenilaianController`, `LaporanController` | `updateOrCreate`, rekap |
+| 3 | Pendaftaran | `Peserta/PendaftaranController`, `PendaftaranService::kirim` | Upload file, transaction |
+| 4 | Seleksi | `Pembimbing/PendaftaranController`, `StatusPendaftaran::bisaPindahKe` | Alur status, policy, lock |
+| 5 | Absen | `Peserta/AbsensiController`, `AbsensiService` | Service, tanggal, jarak |
+| 6 | Logbook | `Peserta/LogbookController`, `KomentarLogbookController` | CRUD, one-to-many |
+| 7 | Nilai dan laporan | `PenilaianController`, `LaporanController` | `updateOrCreate`, rekap |
 
 ## Cara menghafalnya
 
 1. Baca satu modul dengan urutan route sampai view.
-2. Buat branch baru: `git switch -c latihan-lowongan`.
+2. Buat branch baru: `git switch -c latihan-pendaftaran`.
 3. Kosongkan isi method controllernya, lalu tulis ulang tanpa melihat.
-4. Jalankan tesnya, misalnya `php artisan test --filter=Lamaran`. Kalau hijau, berarti benar.
+4. Jalankan tesnya, misalnya `php artisan test --filter=Pendaftaran`. Kalau hijau, berarti benar.
 5. Bandingkan dengan versi asli: `git diff main`.
 
 ## Pertanyaan untuk menguji diri
 
-- Kenapa `LamaranService::kirim()` memakai `DB::transaction()`?
-- Apa yang terjadi kalau dua pembimbing menerima dua lamaran untuk satu kuota terakhir pada saat bersamaan?
+- Kenapa `PendaftaranService::kirim()` memakai `DB::transaction()`?
+- Apa yang terjadi kalau dua pembimbing menerima pendaftaran yang sama pada saat bersamaan?
 - Kenapa CV disimpan di `storage/app/private`, bukan di `public`?
 - Kenapa `DaftarController` mengisi role sendiri, bukan mengambilnya dari form?
-- Apa bedanya `with('lowongan')` dan memanggil `$lamaran->lowongan` di dalam perulangan?
+- Apa bedanya `with('anggota')` dan memanggil `$pendaftaran->anggota` di dalam perulangan?

@@ -8,7 +8,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\Pembimbing;
 use App\Http\Controllers\Peserta;
 use App\Http\Controllers\ProfilController;
-use App\Http\Controllers\Publik;
+use App\Http\Controllers\Publik\BerandaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,10 +17,7 @@ use Illuminate\Support\Facades\Route;
 | Publik: bisa dibuka tanpa login
 |--------------------------------------------------------------------------
 */
-Route::get('/', Publik\BerandaController::class)->name('beranda');
-Route::get('/lowongan', [Publik\LowonganController::class, 'index'])->name('lowongan.index');
-Route::get('/lowongan/{lowongan:slug}', [Publik\LowonganController::class, 'show'])->name('lowongan.show');
-Route::get('/tentang', Publik\TentangController::class)->name('tentang');
+Route::get('/', BerandaController::class)->name('beranda');
 
 /*
 |--------------------------------------------------------------------------
@@ -54,7 +51,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 
     Route::prefix('berkas')->name('berkas.')->group(function () {
         Route::get('/cv/{peserta}', [BerkasController::class, 'cv'])->name('cv');
-        Route::get('/surat/{lamaran}', [BerkasController::class, 'surat'])->name('surat');
+        Route::get('/surat/{pendaftaran}', [BerkasController::class, 'surat'])->name('surat');
         Route::get('/absensi/{absensi}', [BerkasController::class, 'absensi'])->name('absensi');
         Route::get('/logbook/{logbook}', [BerkasController::class, 'logbook'])->name('logbook');
     });
@@ -68,12 +65,12 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 Route::middleware(['auth', 'aktif', 'role:peserta'])->prefix('peserta')->name('peserta.')->group(function () {
     Route::get('/', Peserta\DashboardController::class)->name('dashboard');
 
-    Route::get('/lamaran', [Peserta\LamaranController::class, 'index'])->name('lamaran.index');
-    Route::get('/lowongan/{lowongan:slug}/lamar', [Peserta\LamaranController::class, 'create'])->name('lamaran.create');
-    Route::post('/lowongan/{lowongan:slug}/lamar', [Peserta\LamaranController::class, 'store'])->name('lamaran.store');
-    Route::get('/lamaran/{lamaran}', [Peserta\LamaranController::class, 'show'])->name('lamaran.show');
-    Route::delete('/lamaran/{lamaran}', [Peserta\LamaranController::class, 'destroy'])->name('lamaran.destroy');
-    Route::put('/lamaran/{lamaran}/konfirmasi', [Peserta\KonfirmasiAnggotaController::class, 'update'])->name('lamaran.konfirmasi');
+    Route::get('/pendaftaran', [Peserta\PendaftaranController::class, 'index'])->name('pendaftaran.index');
+    Route::get('/pendaftaran/baru', [Peserta\PendaftaranController::class, 'create'])->name('pendaftaran.create');
+    Route::post('/pendaftaran/baru', [Peserta\PendaftaranController::class, 'store'])->name('pendaftaran.store');
+    Route::get('/pendaftaran/{pendaftaran}', [Peserta\PendaftaranController::class, 'show'])->name('pendaftaran.show');
+    Route::delete('/pendaftaran/{pendaftaran}', [Peserta\PendaftaranController::class, 'destroy'])->name('pendaftaran.destroy');
+    Route::put('/pendaftaran/{pendaftaran}/konfirmasi', [Peserta\KonfirmasiAnggotaController::class, 'update'])->name('pendaftaran.konfirmasi');
 
     Route::get('/magang', [Peserta\MagangController::class, 'index'])->name('magang.index');
     Route::post('/magang/{magang}/ulasan', [Peserta\UlasanController::class, 'store'])->name('ulasan.store');
@@ -93,11 +90,9 @@ Route::middleware(['auth', 'aktif', 'role:peserta'])->prefix('peserta')->name('p
 Route::middleware(['auth', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->name('pembimbing.')->group(function () {
     Route::get('/', Pembimbing\DashboardController::class)->name('dashboard');
 
-    Route::resource('lowongan', Pembimbing\LowonganController::class)->except('show');
-
-    Route::get('/lamaran', [Pembimbing\LamaranController::class, 'index'])->name('lamaran.index');
-    Route::get('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'show'])->name('lamaran.show');
-    Route::put('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'update'])->name('lamaran.update');
+    Route::get('/pendaftaran', [Pembimbing\PendaftaranController::class, 'index'])->name('pendaftaran.index');
+    Route::get('/pendaftaran/{pendaftaran}', [Pembimbing\PendaftaranController::class, 'show'])->name('pendaftaran.show');
+    Route::put('/pendaftaran/{pendaftaran}', [Pembimbing\PendaftaranController::class, 'update'])->name('pendaftaran.update');
 
     Route::get('/magang', [Pembimbing\MagangController::class, 'index'])->name('magang.index');
     Route::get('/magang/{magang}', [Pembimbing\MagangController::class, 'show'])->name('magang.show');

@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers\Pembimbing;
 
-use App\Enums\StatusLamaran;
-use App\Enums\StatusLowongan;
 use App\Enums\StatusMagang;
+use App\Enums\StatusPendaftaran;
 use App\Http\Controllers\Controller;
 use App\Models\Absensi;
-use App\Models\Lamaran;
 use App\Models\Logbook;
-use App\Models\Lowongan;
+use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -20,7 +18,7 @@ class DashboardController extends Controller
         $user = $request->user();
 
         $bimbingan = $user->bimbingan()->where('status', StatusMagang::Aktif)
-            ->with(['peserta', 'lowongan'])->orderBy('tanggal_selesai')->get();
+            ->with('peserta.profil')->orderBy('tanggal_selesai')->get();
 
         return view('pembimbing.dashboard', [
             'user' => $user,
@@ -30,11 +28,10 @@ class DashboardController extends Controller
                 ->whereDate('tanggal', today())->get()->keyBy('magang_id'),
             'logbookTerbaru' => Logbook::whereIn('magang_id', $bimbingan->pluck('id'))
                 ->with('magang.peserta')->withCount('komentar')->latest('id')->limit(5)->get(),
-            'lamaranBaru' => Lamaran::where('status', StatusLamaran::Dikirim)->count(),
-            'wawancara' => Lamaran::where('status', StatusLamaran::Wawancara)
+            'pendaftaranBaru' => Pendaftaran::where('status', StatusPendaftaran::Dikirim)->count(),
+            'wawancara' => Pendaftaran::where('status', StatusPendaftaran::Wawancara)
                 ->where('wawancara_pada', '>=', today())
-                ->with(['ketua', 'lowongan'])->orderBy('wawancara_pada')->limit(5)->get(),
-            'lowonganBuka' => Lowongan::where('status', StatusLowongan::Buka)->count(),
+                ->with('ketua.profil')->orderBy('wawancara_pada')->limit(5)->get(),
         ]);
     }
 }

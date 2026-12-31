@@ -10,8 +10,7 @@
                 <x-input nama="kampus" label="Kampus atau sekolah" :nilai="$user->profil?->kampus" opsional />
                 <x-input nama="jurusan" label="Jurusan" :nilai="$user->profil?->jurusan" opsional />
                 <x-input nama="nim" label="NIM / NPM / NIS" :nilai="$user->profil?->nim" opsional kelas="sm:col-span-2" />
-                <x-area nama="tentang" label="Tentang kamu" :nilai="$user->profil?->tentang" opsional kelas="sm:col-span-2" bantuan="Keahlian, proyek, atau hal yang ingin dipelajari." />
-                <x-input nama="cv" label="CV" tipe="file" accept="application/pdf" opsional kelas="sm:col-span-2" bantuan="PDF, paling besar 2 MB. Wajib ada sebelum melamar." />
+                <x-input nama="cv" label="CV" tipe="file" accept="application/pdf" opsional kelas="sm:col-span-2" bantuan="PDF, paling besar 2 MB. Wajib ada sebelum mendaftar." />
                 @if ($user->punyaCv())
                     <p class="flex items-center gap-2 sm:col-span-2"><x-lencana warna="hijau">CV sudah ada</x-lencana> <a href="{{ route('berkas.cv', $user) }}" target="_blank" class="tombol tombol-polos">Buka CV</a></p>
                 @endif

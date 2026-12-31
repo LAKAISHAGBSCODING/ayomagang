@@ -8,7 +8,7 @@
     <x-galat nama="tipe" />
 
     @if (! $magang)
-        <x-kosong ikon="absen" judul="Belum ada magang aktif">Absen terbuka setelah lamaranmu diterima.</x-kosong>
+        <x-kosong ikon="absen" judul="Belum ada magang aktif">Absen terbuka setelah pendaftaranmu diterima.</x-kosong>
     @else
         @if ($bisaAbsen)
             <form method="POST" action="{{ route('peserta.absensi.store') }}" enctype="multipart/form-data" class="kartu grid gap-6 p-5 sm:p-8 lg:grid-cols-2">

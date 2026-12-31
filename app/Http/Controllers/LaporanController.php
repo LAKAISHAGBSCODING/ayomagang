@@ -14,7 +14,7 @@ class LaporanController extends Controller
     {
         Gate::authorize('lihat', $magang);
 
-        $magang->load(['peserta.profil', 'pembimbing', 'lowongan', 'penilaian']);
+        $magang->load(['peserta.profil', 'pembimbing', 'penilaian']);
 
         return view('laporan', [
             'magang' => $magang,

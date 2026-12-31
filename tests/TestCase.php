@@ -5,9 +5,8 @@ namespace Tests;
 use App\Enums\Role;
 use App\Enums\StatusMagang;
 use App\Models\Instansi;
-use App\Models\Lamaran;
-use App\Models\Lowongan;
 use App\Models\Magang;
+use App\Models\Pendaftaran;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
@@ -51,34 +50,11 @@ abstract class TestCase extends BaseTestCase
         return $user;
     }
 
-    protected function buatLowongan(array $data = []): Lowongan
-    {
-        return Lowongan::create([
-            'dibuat_oleh' => $this->buatUser(Role::Pembimbing)->id,
-            'judul' => 'Web Developer',
-            'slug' => Str::lower(Str::random(8)),
-            'bidang' => 'Teknologi',
-            'sistem_kerja' => 'wfo',
-            'uang_saku' => null,
-            'durasi_bulan' => 3,
-            'kuota' => 2,
-            'maks_anggota' => 3,
-            'deskripsi' => 'Mengerjakan web bersama tim.',
-            'persyaratan' => 'Mau belajar.',
-            'batas_lamar' => today()->addMonth(),
-            'status' => 'buka',
-            ...$data,
-        ])->fresh();
-    }
-
-    protected function pembuat(Lowongan $lowongan): User
-    {
-        return User::findOrFail($lowongan->dibuat_oleh);
-    }
-
-    protected function isiLamaran(array $data = []): array
+    protected function isiPendaftaran(array $data = []): array
     {
         return [
+            'kampus' => 'Universitas Contoh',
+            'no_hp' => '081234567890',
             'motivasi' => str_repeat('Saya ingin belajar di sini. ', 4),
             'tanggal_mulai' => today()->addDays(7)->toDateString(),
             'tanggal_selesai' => today()->addMonths(3)->toDateString(),
@@ -86,28 +62,26 @@ abstract class TestCase extends BaseTestCase
         ];
     }
 
-    protected function kirimLamaran(User $peserta, Lowongan $lowongan, array $data = []): Lamaran
+    protected function kirimPendaftaran(User $peserta, array $data = []): Pendaftaran
     {
         $this->actingAs($peserta)
-            ->post(route('peserta.lamaran.store', $lowongan), $this->isiLamaran($data))
+            ->post(route('peserta.pendaftaran.store'), $this->isiPendaftaran($data))
             ->assertSessionHasNoErrors()
             ->assertRedirect();
 
-        return Lamaran::latest('id')->firstOrFail();
+        return Pendaftaran::latest('id')->firstOrFail();
     }
 
     /** Magang aktif yang mulai Senin lalu. */
     protected function buatMagang(): Magang
     {
-        $lowongan = $this->buatLowongan();
         $peserta = $this->buatPeserta();
-        $lamaran = $this->kirimLamaran($peserta, $lowongan);
+        $pendaftaran = $this->kirimPendaftaran($peserta);
 
         return Magang::create([
-            'lamaran_id' => $lamaran->id,
-            'lowongan_id' => $lowongan->id,
+            'pendaftaran_id' => $pendaftaran->id,
             'peserta_id' => $peserta->id,
-            'pembimbing_id' => $lowongan->dibuat_oleh,
+            'pembimbing_id' => $this->buatUser(Role::Pembimbing)->id,
             'tanggal_mulai' => today()->subWeek(),
             'tanggal_selesai' => today()->addMonths(2),
             'status' => StatusMagang::Aktif,

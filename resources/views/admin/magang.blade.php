@@ -1,6 +1,6 @@
 <x-layouts.app judul="Magang aktif">
     @if ($magang->isEmpty())
-        <x-kosong ikon="topi" judul="Belum ada yang magang">Peserta muncul di sini setelah lamarannya diterima pembimbing.</x-kosong>
+        <x-kosong ikon="topi" judul="Belum ada yang magang">Peserta muncul di sini setelah pendaftarannya diterima pembimbing.</x-kosong>
     @else
         <ul class="daftar">
             @foreach ($magang as $item)
@@ -8,7 +8,7 @@
                     <x-avatar :nama="$item->peserta->name" class="size-11" />
                     <span class="min-w-48 flex-1">
                         <span class="block font-medium">{{ $item->peserta->name }}</span>
-                        <span class="block text-sm text-redup">{{ $item->lowongan->judul }}, sampai {{ $item->tanggal_selesai->translatedFormat('j M Y') }}</span>
+                        <span class="block text-sm text-redup">{{ $item->peserta->profil?->kampus }}, sampai {{ $item->tanggal_selesai->translatedFormat('j M Y') }}</span>
                     </span>
                     {{-- Langsung tersimpan saat pilihannya diganti. --}}
                     <form method="POST" action="{{ route('admin.magang.update', $item) }}" class="max-sm:w-full sm:w-60">

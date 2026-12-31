@@ -4,7 +4,7 @@
     @endif
 
     @if (! $magang)
-        <x-kosong ikon="buku" judul="Belum ada magang aktif">Logbook terbuka setelah lamaranmu diterima. Logbook magang yang sudah selesai ada di laporan, menu Magang.</x-kosong>
+        <x-kosong ikon="buku" judul="Belum ada magang aktif">Logbook terbuka setelah pendaftaranmu diterima. Logbook magang yang sudah selesai ada di laporan, menu Magang.</x-kosong>
     @elseif ($logbook->isEmpty())
         <x-kosong ikon="buku" judul="Logbook masih kosong">Tulis apa yang kamu kerjakan hari ini. Nanti otomatis masuk ke laporan magang.</x-kosong>
     @else

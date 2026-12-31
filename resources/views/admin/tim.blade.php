@@ -3,7 +3,7 @@
     <x-tab-instansi />
 
     @if ($tim->isEmpty())
-        <x-kosong ikon="orang" judul="Belum ada pembimbing">Tambahkan minimal satu, supaya ada yang menyeleksi pelamar dan membimbing peserta.</x-kosong>
+        <x-kosong ikon="orang" judul="Belum ada pembimbing">Tambahkan minimal satu, supaya ada yang menyeleksi pendaftar dan membimbing peserta.</x-kosong>
     @endif
 
     <ul class="daftar">

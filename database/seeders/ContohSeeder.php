@@ -4,13 +4,12 @@ namespace Database\Seeders;
 
 use App\Enums\Konfirmasi;
 use App\Enums\Role;
-use App\Enums\StatusLamaran;
 use App\Enums\StatusMagang;
+use App\Enums\StatusPendaftaran;
 use App\Enums\TipeAbsen;
 use App\Models\Instansi;
-use App\Models\Lamaran;
-use App\Models\Lowongan;
 use App\Models\Magang;
+use App\Models\Pendaftaran;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -29,6 +28,7 @@ class ContohSeeder extends Seeder
             'alamat' => 'Jalan Contoh No. 10',
             'website' => 'https://example.com',
             'deskripsi' => "iPhone Dev adalah studio contoh yang membuat aplikasi untuk iPhone, mulai dari ide, desain, sampai rilis.\n\nPeserta magang ikut mengerjakan proyek bersama tim dan didampingi pembimbing dari awal sampai selesai.",
+            'syarat' => "Mahasiswa aktif atau siswa SMK.\nPunya laptop sendiri.\nMagang minimal satu bulan.",
             'latitude' => -6.9147,
             'longitude' => 107.6098,
             'hari_kerja' => [1, 2, 3, 4, 5],
@@ -39,14 +39,6 @@ class ContohSeeder extends Seeder
         $rina = $this->pembimbing('Rina Kartika', 'rina@example.com');
         $hendra = $this->pembimbing('Hendra Gunawan', 'hendra@example.com');
 
-        // Lowongan: judul, bidang, sistem kerja, uang saku, durasi, kuota, maks. anggota, untuk kampus
-        $ios = $this->lowongan($rina, 'iOS Developer', 'Pemrograman', 'hybrid', 1500000, 3, 4, 3, true);
-        $ui = $this->lowongan($rina, 'UI Designer', 'Desain', 'hybrid', 1200000, 3, 2, 1, true);
-        $qa = $this->lowongan($hendra, 'Penguji Aplikasi', 'Pengujian', 'wfo', 1000000, 4, 2, 1, true);
-        $this->lowongan($hendra, 'Backend Developer', 'Pemrograman', 'wfo', 1500000, 3, 2, 2, true);
-        $this->lowongan($rina, 'Penulis Konten', 'Pemasaran', 'wfh', null, 2, 2, 1, false);
-        $this->lowongan($hendra, 'Analis Data', 'Data', 'wfo', null, 3, 1, 1, true);
-
         // Peserta
         $sari = $this->peserta('Sari Dewi', 'sari@example.com', 'Informatika');
         $raka = $this->peserta('Raka Pratama', 'raka@example.com', 'Sistem Informasi');
@@ -55,13 +47,13 @@ class ContohSeeder extends Seeder
         $mega = $this->peserta('Mega Lestari', 'mega@example.com', 'Statistika');
 
         // Sari sedang magang, lengkap dengan absen dan logbook
-        $lamaran = $this->lamaran($ios, [$sari], 'diterima', today()->subDays(41), today()->addDays(48));
-        $magang = $this->magang($lamaran, $sari, $hendra, StatusMagang::Aktif);
+        $pendaftaran = $this->pendaftaran([$sari], 'diterima', today()->subDays(41), today()->addDays(48));
+        $magang = $this->magang($pendaftaran, $sari, $hendra, StatusMagang::Aktif);
         $this->isiKegiatan($magang, sampai: today()->subDay());
 
         // Nadia sudah selesai magang, punya nilai dan ulasan
-        $lamaran = $this->lamaran($ui, [$nadia], 'diterima', today()->subDays(120), today()->subDays(30));
-        $magang = $this->magang($lamaran, $nadia, $rina, StatusMagang::Selesai);
+        $pendaftaran = $this->pendaftaran([$nadia], 'diterima', today()->subDays(120), today()->subDays(30));
+        $magang = $this->magang($pendaftaran, $nadia, $rina, StatusMagang::Selesai);
         $this->isiKegiatan($magang, sampai: today()->subDays(30));
         $magang->penilaian()->create([
             'dinilai_oleh' => $rina->id, 'kedisiplinan' => 90, 'kerja_sama' => 92, 'komunikasi' => 85,
@@ -74,8 +66,8 @@ class ContohSeeder extends Seeder
         ]);
 
         // Raka mengajak Yoga satu kelompok, Mega menunggu wawancara
-        $this->lamaran($ios, [$raka, $yoga], 'dikirim', today()->addDays(20), today()->addDays(110));
-        $this->lamaran($qa, [$mega], 'wawancara', today()->addDays(14), today()->addDays(134));
+        $this->pendaftaran([$raka, $yoga], 'dikirim', today()->addDays(20), today()->addDays(110));
+        $this->pendaftaran([$mega], 'wawancara', today()->addDays(14), today()->addDays(134));
     }
 
     private function password(): string
@@ -86,26 +78,6 @@ class ContohSeeder extends Seeder
     private function pembimbing(string $nama, string $email): User
     {
         return User::create(['name' => $nama, 'email' => $email, 'password' => $this->password(), 'role' => Role::Pembimbing]);
-    }
-
-    private function lowongan(User $pembuat, string $judul, string $bidang, string $sistem, ?int $uangSaku, int $durasi, int $kuota, int $maks, bool $kampus): Lowongan
-    {
-        return Lowongan::create([
-            'dibuat_oleh' => $pembuat->id,
-            'judul' => $judul,
-            'slug' => Str::slug($judul),
-            'bidang' => $bidang,
-            'sistem_kerja' => $sistem,
-            'uang_saku' => $uangSaku,
-            'durasi_bulan' => $durasi,
-            'kuota' => $kuota,
-            'maks_anggota' => $maks,
-            'bisa_untuk_kampus' => $kampus,
-            'deskripsi' => "Kamu membantu tim mengerjakan proyek sebagai {$judul}, mulai dari memahami kebutuhan sampai hasilnya dipakai.\n\nSetiap minggu ada sesi bersama pembimbing untuk membahas progres dan kendala.",
-            'persyaratan' => "Mahasiswa aktif atau siswa SMK.\nPunya laptop sendiri.\nMau belajar dan bisa bekerja dalam tim.",
-            'batas_lamar' => today()->addDays(30),
-            'status' => 'buka',
-        ]);
     }
 
     private function peserta(string $nama, string $email, string $jurusan): User
@@ -119,7 +91,6 @@ class ContohSeeder extends Seeder
             'kampus' => 'Universitas Contoh',
             'jurusan' => $jurusan,
             'nim' => '24'.str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
-            'tentang' => "Mahasiswa {$jurusan} yang suka belajar lewat proyek.",
             'cv_path' => $cv,
         ]);
 
@@ -127,9 +98,9 @@ class ContohSeeder extends Seeder
     }
 
     /** @param array<int, User> $orang orang pertama menjadi ketua */
-    private function lamaran(Lowongan $lowongan, array $orang, string $status, $mulai, $selesai): Lamaran
+    private function pendaftaran(array $orang, string $status, $mulai, $selesai): Pendaftaran
     {
-        $lamaran = $lowongan->lamaran()->create([
+        $pendaftaran = Pendaftaran::create([
             'kode' => 'AM-'.Str::upper(Str::random(8)),
             'ketua_id' => $orang[0]->id,
             'motivasi' => 'Saya sudah mengerjakan beberapa proyek kuliah di bidang ini dan ingin tahu cara kerjanya di tim yang sebenarnya.',
@@ -141,30 +112,29 @@ class ContohSeeder extends Seeder
         ]);
 
         foreach ($orang as $urutan => $user) {
-            $lamaran->anggota()->create([
+            $pendaftaran->anggota()->create([
                 'user_id' => $user->id,
                 'konfirmasi' => $urutan === 0 ? Konfirmasi::Setuju : Konfirmasi::Menunggu,
             ]);
         }
 
-        $lamaran->riwayat()->create(['user_id' => $orang[0]->id, 'status' => StatusLamaran::Dikirim, 'catatan' => 'Lamaran dikirim.']);
+        $pendaftaran->riwayat()->create(['user_id' => $orang[0]->id, 'status' => StatusPendaftaran::Dikirim, 'catatan' => 'Pendaftaran dikirim.']);
 
         if ($status !== 'dikirim') {
-            $lamaran->riwayat()->create(['user_id' => $lowongan->dibuat_oleh, 'status' => $status]);
+            $pendaftaran->riwayat()->create(['user_id' => User::pembimbingAktif()->value('id'), 'status' => $status]);
         }
 
-        return $lamaran;
+        return $pendaftaran;
     }
 
-    private function magang(Lamaran $lamaran, User $peserta, User $pembimbing, StatusMagang $status): Magang
+    private function magang(Pendaftaran $pendaftaran, User $peserta, User $pembimbing, StatusMagang $status): Magang
     {
         return Magang::create([
-            'lamaran_id' => $lamaran->id,
-            'lowongan_id' => $lamaran->lowongan_id,
+            'pendaftaran_id' => $pendaftaran->id,
             'peserta_id' => $peserta->id,
             'pembimbing_id' => $pembimbing->id,
-            'tanggal_mulai' => $lamaran->tanggal_mulai,
-            'tanggal_selesai' => $lamaran->tanggal_selesai,
+            'tanggal_mulai' => $pendaftaran->tanggal_mulai,
+            'tanggal_selesai' => $pendaftaran->tanggal_selesai,
             'status' => $status,
         ]);
     }

@@ -19,6 +19,11 @@ return new class extends Migration
             $table->string('website')->nullable();
             $table->text('deskripsi');
 
+            // Pendaftaran
+            $table->boolean('is_pendaftaran_buka')->default(true);
+            $table->text('syarat')->nullable();
+            $table->unsignedTinyInteger('maks_anggota')->default(5); // 1 = tidak menerima kelompok
+
             // Aturan absen
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();

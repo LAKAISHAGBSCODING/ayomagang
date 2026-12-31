@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('kampus')->nullable();
             $table->string('jurusan')->nullable();
             $table->string('nim', 30)->nullable();
-            $table->text('tentang')->nullable();
             $table->string('cv_path')->nullable();
             $table->timestamps();
         });

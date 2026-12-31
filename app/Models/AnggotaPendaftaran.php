@@ -6,12 +6,12 @@ use App\Enums\Konfirmasi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class AnggotaLamaran extends Model
+class AnggotaPendaftaran extends Model
 {
-    protected $table = 'anggota_lamaran';
+    protected $table = 'anggota_pendaftaran';
 
     protected $fillable = [
-        'lamaran_id',
+        'pendaftaran_id',
         'user_id',
         'konfirmasi',
     ];
@@ -23,9 +23,9 @@ class AnggotaLamaran extends Model
         ];
     }
 
-    public function lamaran(): BelongsTo
+    public function pendaftaran(): BelongsTo
     {
-        return $this->belongsTo(Lamaran::class, 'lamaran_id');
+        return $this->belongsTo(Pendaftaran::class, 'pendaftaran_id');
     }
 
     public function user(): BelongsTo

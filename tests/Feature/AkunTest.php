@@ -11,7 +11,7 @@ class AkunTest extends TestCase
     public function test_peserta_bisa_daftar_lalu_masuk(): void
     {
         $this->post('/daftar', ['name' => 'Budi', 'email' => 'budi@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123'])
-            ->assertRedirect(route('profil.edit'));
+            ->assertRedirect(route('peserta.pendaftaran.create'));
 
         $this->post('/keluar');
         $this->assertGuest();

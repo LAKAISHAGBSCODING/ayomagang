@@ -19,7 +19,6 @@ class ProfilRequest extends FormRequest
             'kampus' => ['nullable', 'string', 'max:150'],
             'jurusan' => ['nullable', 'string', 'max:150'],
             'nim' => ['nullable', 'string', 'max:30'],
-            'tentang' => ['nullable', 'string', 'max:1000'],
             'cv' => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
         ];
     }

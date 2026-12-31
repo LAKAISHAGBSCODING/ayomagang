@@ -3,18 +3,18 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
-use App\Models\Lowongan;
+use App\Models\Ulasan;
 use Illuminate\View\View;
 
 class BerandaController extends Controller
 {
     public function __invoke(): View
     {
+        $ulasan = Ulasan::where('is_tampil', true);
+
         return view('publik.beranda', [
-            'lowongan' => Lowongan::terbuka()->latest()->limit(6)->get(),
-            'jumlah' => Lowongan::terbuka()->count(),
-            'bidang' => Lowongan::terbuka()->select('bidang')->selectRaw('count(*) as total')
-                ->groupBy('bidang')->orderByDesc('total')->limit(6)->pluck('total', 'bidang'),
+            'rating' => (clone $ulasan)->avg('rating'),
+            'ulasan' => $ulasan->with('magang.peserta')->latest()->limit(4)->get(),
         ]);
     }
 }

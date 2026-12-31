@@ -8,10 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('lamaran', function (Blueprint $table) {
+        Schema::create('pendaftaran', function (Blueprint $table) {
             $table->id();
             $table->string('kode', 12)->unique();
-            $table->foreignId('lowongan_id')->constrained('lowongan')->cascadeOnDelete();
             $table->foreignId('ketua_id')->constrained('users')->cascadeOnDelete();
             $table->text('motivasi');
             $table->date('tanggal_mulai');
@@ -25,19 +24,19 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('anggota_lamaran', function (Blueprint $table) {
+        Schema::create('anggota_pendaftaran', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('lamaran_id')->constrained('lamaran')->cascadeOnDelete();
+            $table->foreignId('pendaftaran_id')->constrained('pendaftaran')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('konfirmasi', 20)->default('menunggu'); // menunggu, setuju, menolak
             $table->timestamps();
 
-            $table->unique(['lamaran_id', 'user_id']);
+            $table->unique(['pendaftaran_id', 'user_id']);
         });
 
-        Schema::create('riwayat_lamaran', function (Blueprint $table) {
+        Schema::create('riwayat_pendaftaran', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('lamaran_id')->constrained('lamaran')->cascadeOnDelete();
+            $table->foreignId('pendaftaran_id')->constrained('pendaftaran')->cascadeOnDelete();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('status', 20);
             $table->string('catatan', 500)->nullable();
@@ -47,8 +46,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('riwayat_lamaran');
-        Schema::dropIfExists('anggota_lamaran');
-        Schema::dropIfExists('lamaran');
+        Schema::dropIfExists('riwayat_pendaftaran');
+        Schema::dropIfExists('anggota_pendaftaran');
+        Schema::dropIfExists('pendaftaran');
     }
 };

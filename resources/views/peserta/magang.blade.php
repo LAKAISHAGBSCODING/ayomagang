@@ -4,10 +4,10 @@
     @forelse ($magang as $item)
         <section class="kartu mb-5 p-6 sm:p-8">
             <div class="flex flex-wrap items-start gap-4">
-                <x-avatar :nama="$item->lowongan->judul" kotak />
+                <x-avatar :nama="$instansi->nama" kotak />
                 <div class="min-w-48 flex-1">
-                    <h2 class="text-xl font-bold tracking-tight">{{ $item->lowongan->judul }}</h2>
-                    <p class="text-redup">{{ $instansi->nama }}<br>{{ $item->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $item->tanggal_selesai->translatedFormat('j M Y') }}<br>Pembimbing: {{ $item->pembimbing->name }}</p>
+                    <h2 class="text-xl font-bold tracking-tight">{{ $instansi->nama }}</h2>
+                    <p class="text-redup">{{ $item->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $item->tanggal_selesai->translatedFormat('j M Y') }}<br>Pembimbing: {{ $item->pembimbing->name }}</p>
                 </div>
                 <x-lencana :status="$item->status" />
             </div>
@@ -34,7 +34,7 @@
                     <form method="POST" action="{{ route('peserta.ulasan.store', $item) }}" class="grid gap-5">
                         @csrf
                         <x-pilih nama="rating" label="Nilai" :opsi="[5 => '5 – Sangat bagus', 4 => '4 – Bagus', 3 => '3 – Cukup', 2 => '2 – Kurang', 1 => '1 – Buruk']" :nilai="$item->ulasan?->rating" />
-                        <x-area nama="isi" label="Pengalaman kamu" :nilai="$item->ulasan?->isi" baris="5" bantuan="Minimal 20 karakter. Tampil di halaman Tentang." minlength="20" />
+                        <x-area nama="isi" label="Pengalaman kamu" :nilai="$item->ulasan?->isi" baris="5" bantuan="Minimal 20 karakter. Tampil di halaman depan." minlength="20" />
                         <x-saklar nama="is_anonim" label="Sembunyikan nama saya" :nilai="$item->ulasan?->is_anonim ?? false" />
                         <button class="tombol tombol-utama tombol-besar">Simpan ulasan</button>
                     </form>
