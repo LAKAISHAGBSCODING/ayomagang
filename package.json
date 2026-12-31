@@ -1,0 +1,18 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@fontsource-variable/inter": "^6.0.2",
+        "@tailwindcss/vite": "^4.3.5",
+        "concurrently": "^10.1.0",
+        "laravel-vite-plugin": "^3.2.2",
+        "leaflet": "^1.9.4",
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.6"
+    }
+}

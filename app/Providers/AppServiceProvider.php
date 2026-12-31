@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        // Saat development, langsung error kalau ada query N+1 atau kolom yang salah ketik.
+        Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Maksimal 6 kali coba login per menit, dihitung per email dan alamat IP.
+        RateLimiter::for('masuk', fn (Request $request) => Limit::perMinute(6)
+            ->by(Str::lower($request->string('email')->toString()).'|'.$request->ip()));
+
+        Paginator::defaultView('components.paginasi');
+    }
+}
