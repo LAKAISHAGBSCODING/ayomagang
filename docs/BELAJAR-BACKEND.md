@@ -18,15 +18,15 @@ Route -> Middleware -> Request -> Controller -> (Service) -> Model -> View
 | Enum | Daftar status yang sah | `app/Enums` |
 | View | Tampilan | `resources/views` |
 
-**Middleware dan Policy itu beda.** Middleware memeriksa *role*: "kamu pembimbing?". Policy memeriksa *datanya*: "lamaran ini masuk ke perusahaanmu?". Keduanya harus ada.
+**Middleware dan Policy itu beda.** Middleware memeriksa *role*: "kamu pembimbing?". Policy memeriksa *datanya*: "magang ini memang kamu yang membimbing?". Keduanya harus ada.
 
 ## Hubungan antar tabel
 
 ```mermaid
 erDiagram
     users ||--o| profil_peserta : "punya"
-    perusahaan ||--o{ users : "pembimbing"
-    perusahaan ||--o{ lowongan : "membuka"
+    users ||--o{ lowongan : "membuat"
+    users ||--o{ magang : "membimbing"
     lowongan ||--o{ lamaran : "menerima"
     lamaran ||--o{ anggota_lamaran : "berisi"
     lamaran ||--o{ riwayat_lamaran : "mencatat"
@@ -37,6 +37,8 @@ erDiagram
     magang ||--o| penilaian : "punya"
     magang ||--o| ulasan : "punya"
 ```
+
+Tabel `instansi` berdiri sendiri dan selalu berisi satu baris: nama, alamat, dan aturan absen.
 
 `lamaran` adalah proses seleksi. `magang` baru dibuat setelah diterima, satu baris per orang. Absen, logbook, dan nilai menempel ke `magang`.
 
@@ -56,7 +58,7 @@ Buka filenya satu per satu sesuai urutan ini.
 | No | Modul | Baca dulu | Yang dipelajari |
 |---|---|---|---|
 | 1 | Login dan role | `Auth/MasukController`, `CekRole` | Session, middleware |
-| 2 | Perusahaan | `Pembimbing/PerusahaanController`, `Admin/PerusahaanController` | Relasi, status, verifikasi |
+| 2 | Instansi dan tim | `Admin/InstansiController`, `Admin/TimController`, `Instansi::utama` | Tabel satu baris, form edit |
 | 3 | Lowongan | `Pembimbing/LowonganController`, `Lowongan::scopeSaring` | CRUD, scope, pencarian |
 | 4 | Lamaran | `Peserta/LamaranController`, `LamaranService::kirim` | Upload file, transaction |
 | 5 | Seleksi | `Pembimbing/LamaranController`, `StatusLamaran::bisaPindahKe` | Alur status, policy, lock |
@@ -77,5 +79,5 @@ Buka filenya satu per satu sesuai urutan ini.
 - Kenapa `LamaranService::kirim()` memakai `DB::transaction()`?
 - Apa yang terjadi kalau dua pembimbing menerima dua lamaran untuk satu kuota terakhir pada saat bersamaan?
 - Kenapa CV disimpan di `storage/app/private`, bukan di `public`?
-- Kenapa role `admin` ditolak di `DaftarRequest`, padahal pilihannya memang tidak ada di form?
-- Apa bedanya `with('perusahaan')` dan memanggil `$lowongan->perusahaan` di dalam perulangan?
+- Kenapa `DaftarController` mengisi role sendiri, bukan mengambilnya dari form?
+- Apa bedanya `with('lowongan')` dan memanggil `$lamaran->lowongan` di dalam perulangan?

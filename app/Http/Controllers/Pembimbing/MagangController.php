@@ -20,8 +20,7 @@ class MagangController extends Controller
         $semua = $request->boolean('semua');
 
         return view('pembimbing.magang.index', [
-            'magang' => Magang::where('perusahaan_id', $request->user()->perusahaan_id)
-                ->where('status', $status)
+            'magang' => Magang::where('status', $status)
                 ->unless($semua, fn ($q) => $q->where('pembimbing_id', $request->user()->id))
                 ->with(['peserta.profil', 'lowongan', 'pembimbing'])
                 ->orderBy('tanggal_selesai')->paginate(15)->withQueryString(),
@@ -30,18 +29,17 @@ class MagangController extends Controller
         ]);
     }
 
-    public function show(Request $request, Magang $magang, AbsensiService $absensiService): View
+    public function show(Magang $magang, AbsensiService $absensiService): View
     {
         Gate::authorize('lihat', $magang);
 
-        $magang->load(['peserta.profil', 'lowongan', 'perusahaan', 'pembimbing', 'penilaian']);
+        $magang->load(['peserta.profil', 'lowongan', 'pembimbing', 'penilaian']);
 
         return view('pembimbing.magang.show', [
             'magang' => $magang,
             'rekap' => $absensiService->rekap($magang),
             'absensi' => $magang->absensi()->latest('tanggal')->limit(30)->get(),
             'logbook' => $magang->logbook()->with('komentar.user')->latest('tanggal')->limit(30)->get(),
-            'tim' => $request->user()->perusahaan->pembimbing()->where('is_aktif', true)->orderBy('name')->get(),
         ]);
     }
 
@@ -62,19 +60,5 @@ class MagangController extends Controller
         $magang->update($data);
 
         return back()->with('sukses', 'Status magang diperbarui.');
-    }
-
-    public function gantiPembimbing(Request $request, Magang $magang): RedirectResponse
-    {
-        Gate::authorize('aturPembimbing', $magang);
-
-        $magang->update($request->validate([
-            'pembimbing_id' => [
-                'required',
-                Rule::exists('users', 'id')->where('perusahaan_id', $magang->perusahaan_id)->where('is_aktif', true),
-            ],
-        ]));
-
-        return back()->with('sukses', 'Pembimbing diganti.');
     }
 }

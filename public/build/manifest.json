@@ -1,22 +1,22 @@
 {
-  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+  "../../ayomagang/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
     "file": "assets/inter-latin-wght-normal-CKz6SPC4.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+    "src": "../../ayomagang/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
   },
-  "node_modules/leaflet/dist/images/layers-2x.png": {
+  "../../ayomagang/node_modules/leaflet/dist/images/layers-2x.png": {
     "file": "assets/layers-2x-Bpkbi35X.png",
-    "src": "node_modules/leaflet/dist/images/layers-2x.png"
+    "src": "../../ayomagang/node_modules/leaflet/dist/images/layers-2x.png"
   },
-  "node_modules/leaflet/dist/images/layers.png": {
+  "../../ayomagang/node_modules/leaflet/dist/images/layers.png": {
     "file": "assets/layers-BWBAp2CZ.png",
-    "src": "node_modules/leaflet/dist/images/layers.png"
+    "src": "../../ayomagang/node_modules/leaflet/dist/images/layers.png"
   },
-  "node_modules/leaflet/dist/images/marker-icon.png": {
+  "../../ayomagang/node_modules/leaflet/dist/images/marker-icon.png": {
     "file": "assets/marker-icon-hN30_KVU.png",
-    "src": "node_modules/leaflet/dist/images/marker-icon.png"
+    "src": "../../ayomagang/node_modules/leaflet/dist/images/marker-icon.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-fMFxEkdy.css",
+    "file": "assets/app-DBIZgvyz.css",
     "name": "app",
     "names": [
       "app.css"

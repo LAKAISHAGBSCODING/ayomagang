@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\Instansi;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -26,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
         // Maksimal 6 kali coba login per menit, dihitung per email dan alamat IP.
         RateLimiter::for('masuk', fn (Request $request) => Limit::perMinute(6)
             ->by(Str::lower($request->string('email')->toString()).'|'.$request->ip()));
+
+        // Data instansi bisa dipakai di semua tampilan lewat variabel $instansi.
+        View::composer('*', fn ($view) => $view->with('instansi', Instansi::utama()));
 
         Paginator::defaultView('components.paginasi');
     }

@@ -7,11 +7,10 @@ use App\Models\User;
 
 class MagangPolicy
 {
-    /** Peserta yang bersangkutan, atau pembimbing dari perusahaan yang sama. */
+    /** Peserta yang bersangkutan, atau pembimbing mana pun. */
     public function lihat(User $user, Magang $magang): bool
     {
-        return $this->ikuti($user, $magang)
-            || ($user->isPembimbing() && $user->perusahaan_id === $magang->perusahaan_id);
+        return $this->ikuti($user, $magang) || $user->isPembimbing();
     }
 
     /** Aksi milik peserta: absen, logbook, ulasan. */
@@ -23,12 +22,6 @@ class MagangPolicy
     /** Aksi milik pembimbing yang ditugaskan: komentar, nilai, selesaikan. */
     public function bimbing(User $user, Magang $magang): bool
     {
-        return $magang->pembimbing_id === $user->id && $user->perusahaan_id === $magang->perusahaan_id;
-    }
-
-    /** Hanya pemilik perusahaan yang boleh mengganti pembimbing. */
-    public function aturPembimbing(User $user, Magang $magang): bool
-    {
-        return $user->perusahaan_id === $magang->perusahaan_id && $user->isPemilikPerusahaan();
+        return $user->isPembimbing() && $magang->pembimbing_id === $user->id;
     }
 }

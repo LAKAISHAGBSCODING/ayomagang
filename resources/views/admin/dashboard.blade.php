@@ -5,18 +5,22 @@
         @endforeach
     </dl>
 
-    <h2 class="judul-bagian mt-9">Perusahaan menunggu verifikasi</h2>
-    @if ($menunggu->isEmpty())
-        <x-kosong ikon="perisai" judul="Semua sudah diperiksa">Pendaftaran perusahaan baru akan tampil di sini.</x-kosong>
+    <div class="mb-3 mt-9 flex items-center justify-between gap-4">
+        <h2 class="text-xl font-bold tracking-tight">Tim pembimbing</h2>
+        <a href="{{ route('admin.tim.index') }}" class="tombol tombol-polos">Kelola</a>
+    </div>
+    @if ($tim->isEmpty())
+        <x-kosong ikon="orang" judul="Belum ada pembimbing">Lowongan baru bisa dibuka setelah ada pembimbing.
+            <x-slot:aksi><a href="{{ route('admin.tim.index') }}" class="tombol tombol-utama mt-3">Tambah pembimbing</a></x-slot:aksi></x-kosong>
     @else
-        <div class="daftar">
-            @foreach ($menunggu as $item)
-                <a href="{{ route('admin.perusahaan.show', $item) }}" class="baris">
-                    <x-avatar :nama="$item->nama" kotak class="size-11" />
-                    <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ $item->nama }}</span><span class="block truncate text-sm text-redup">{{ $item->bidang }}, {{ $item->kota }}. Didaftarkan {{ $item->pemilik->name }}</span></span>
-                    <span class="text-sm font-semibold text-biru">Periksa</span><x-ikon nama="kanan" class="size-4 text-garis-tua" />
-                </a>
+        <ul class="daftar">
+            @foreach ($tim as $orang)
+                <li class="baris">
+                    <x-avatar :nama="$orang->name" class="size-11" />
+                    <span class="min-w-0 flex-1 truncate font-medium">{{ $orang->name }}</span>
+                    <span class="text-sm text-redup">{{ $orang->bimbingan_count }} bimbingan</span>
+                </li>
             @endforeach
-        </div>
+        </ul>
     @endif
 </x-layouts.app>

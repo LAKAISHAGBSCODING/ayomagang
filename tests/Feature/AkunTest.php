@@ -10,7 +10,7 @@ class AkunTest extends TestCase
 {
     public function test_peserta_bisa_daftar_lalu_masuk(): void
     {
-        $this->post('/daftar', ['name' => 'Budi', 'email' => 'budi@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'role' => 'peserta'])
+        $this->post('/daftar', ['name' => 'Budi', 'email' => 'budi@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123'])
             ->assertRedirect(route('profil.edit'));
 
         $this->post('/keluar');
@@ -20,12 +20,11 @@ class AkunTest extends TestCase
         $this->get('/dashboard')->assertRedirect(route('peserta.dashboard'));
     }
 
-    public function test_tidak_bisa_daftar_sebagai_admin(): void
+    public function test_role_dari_form_pendaftaran_diabaikan(): void
     {
-        $this->post('/daftar', ['name' => 'X', 'email' => 'x@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'role' => 'admin'])
-            ->assertSessionHasErrors('role');
+        $this->post('/daftar', ['name' => 'X', 'email' => 'x@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'role' => 'admin']);
 
-        $this->assertSame(0, User::count());
+        $this->assertTrue(User::sole()->isPeserta());
     }
 
     public function test_halaman_role_lain_ditolak(): void

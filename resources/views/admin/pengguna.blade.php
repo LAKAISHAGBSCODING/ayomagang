@@ -16,7 +16,7 @@
             @foreach ($pengguna as $orang)
                 <li class="baris flex-wrap">
                     <x-avatar :nama="$orang->name" class="size-11" />
-                    <span class="min-w-48 flex-1"><span class="block font-medium">{{ $orang->name }}</span><span class="block text-sm text-redup">{{ $orang->email }}@if ($orang->perusahaan), {{ $orang->perusahaan->nama }}@endif</span></span>
+                    <span class="min-w-48 flex-1"><span class="block font-medium">{{ $orang->name }}</span><span class="block text-sm text-redup">{{ $orang->email }}</span></span>
                     <x-lencana warna="biru">{{ $orang->role->label() }}</x-lencana>
                     @unless ($orang->isAdmin())
                         <form method="POST" action="{{ route('admin.pengguna.update', $orang) }}">

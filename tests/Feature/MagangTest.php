@@ -72,14 +72,13 @@ class MagangTest extends TestCase
         $this->assertSame(20, $rekap['persen']);
     }
 
-    public function test_file_dan_logbook_tidak_bocor_ke_perusahaan_lain(): void
+    public function test_file_absen_dan_laporan_tidak_bocor(): void
     {
         $magang = $this->buatMagang();
         $this->actingAs($magang->peserta)->post(route('peserta.absensi.store'), $this->isiAbsen());
-        $orangLain = $this->buatPerusahaan()->pemilik->fresh();
 
         $this->get(route('berkas.absensi', Absensi::sole()))->assertOk();
-        foreach ([$orangLain, $this->buatPeserta(), $this->buatUser(Role::Admin)] as $user) {
+        foreach ([$this->buatPeserta(), $this->buatUser(Role::Admin)] as $user) {
             $this->actingAs($user)->get(route('berkas.absensi', Absensi::sole()))->assertForbidden();
             $this->actingAs($user)->get(route('laporan.show', $magang))->assertForbidden();
         }
@@ -112,20 +111,20 @@ class MagangTest extends TestCase
         $this->put(route('peserta.logbook.update', $logbook), ['tanggal' => '2027-02-01', 'judul' => 'Ubah', 'kegiatan' => str_repeat('kerja ', 5)])->assertForbidden();
         $this->post(route('peserta.ulasan.store', $magang), ['rating' => 5, 'isi' => str_repeat('bagus ', 5), 'is_anonim' => 1])->assertSessionHasNoErrors();
 
-        $this->get(route('perusahaan.show', $magang->perusahaan))->assertSee('Alumni magang')->assertDontSee($peserta->name.',');
+        $this->get(route('tentang'))->assertSee('Alumni magang')->assertDontSee($peserta->name.',');
     }
 
-    public function test_pembimbing_lain_di_kantor_yang_sama_tidak_bisa_menilai(): void
+    public function test_hanya_pembimbing_yang_ditugaskan_bisa_menilai(): void
     {
         $magang = $this->buatMagang();
-        $rekan = $this->buatUser(Role::Pembimbing, ['perusahaan_id' => $magang->perusahaan_id]);
+        $rekan = $this->buatUser(Role::Pembimbing);
         $nilai = ['kedisiplinan' => 80, 'kerja_sama' => 80, 'komunikasi' => 80, 'inisiatif' => 80, 'kemampuan_teknis' => 80];
 
         $this->actingAs($rekan)->get(route('pembimbing.magang.show', $magang))->assertOk();
         $this->actingAs($rekan)->put(route('pembimbing.penilaian.update', $magang), $nilai)->assertForbidden();
 
-        // Setelah pemilik memindahkan bimbingan, rekannya baru boleh menilai.
-        $this->actingAs($magang->perusahaan->pemilik->fresh())->put(route('pembimbing.magang.pembimbing', $magang), ['pembimbing_id' => $rekan->id])->assertSessionHasNoErrors();
+        // Setelah admin memindahkan bimbingan, rekannya baru boleh menilai.
+        $this->actingAs($this->buatUser(Role::Admin))->put(route('admin.magang.update', $magang), ['pembimbing_id' => $rekan->id])->assertSessionHasNoErrors();
         $this->actingAs($rekan)->put(route('pembimbing.penilaian.update', $magang), $nilai)->assertSessionHasNoErrors();
     }
 }

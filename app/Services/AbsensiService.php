@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\TipeAbsen;
 use App\Models\Absensi;
+use App\Models\Instansi;
 use App\Models\Magang;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
@@ -18,7 +19,7 @@ class AbsensiService
      */
     public function masuk(Magang $magang, array $data, ?UploadedFile $foto): Absensi
     {
-        $perusahaan = $magang->perusahaan;
+        $instansi = Instansi::utama();
         $sekarang = now();
         $tipe = TipeAbsen::from($data['tipe']);
 
@@ -32,8 +33,8 @@ class AbsensiService
         ]);
 
         if ($tipe->isBekerja()) {
-            $batasMasuk = today()->setTimeFromTimeString($perusahaan->jam_masuk)
-                ->addMinutes($perusahaan->toleransi_menit);
+            $batasMasuk = today()->setTimeFromTimeString($instansi->jam_masuk)
+                ->addMinutes($instansi->toleransi_menit);
 
             $absensi->jam_masuk = $sekarang->format('H:i:s');
             $absensi->is_terlambat = $sekarang->gt($batasMasuk);
@@ -44,12 +45,12 @@ class AbsensiService
             $absensi->longitude = $data['longitude'];
 
             // Di luar area tetap diterima, tetapi diberi tanda untuk pembimbing.
-            if ($perusahaan->latitude !== null && $perusahaan->longitude !== null) {
+            if ($instansi->latitude !== null && $instansi->longitude !== null) {
                 $absensi->jarak_meter = $this->hitungJarak(
-                    $perusahaan->latitude, $perusahaan->longitude,
+                    $instansi->latitude, $instansi->longitude,
                     (float) $data['latitude'], (float) $data['longitude'],
                 );
-                $absensi->is_luar_area = $absensi->jarak_meter > $perusahaan->radius_meter;
+                $absensi->is_luar_area = $absensi->jarak_meter > $instansi->radius_meter;
             }
         }
 
@@ -96,7 +97,7 @@ class AbsensiService
         $sampai = $magang->tanggal_selesai->min(today());
 
         for ($hari = $magang->tanggal_mulai->copy(); $hari->lte($sampai); $hari->addDay()) {
-            if (! $magang->perusahaan->isHariKerja($hari)) {
+            if (! Instansi::utama()->isHariKerja($hari)) {
                 continue;
             }
 
@@ -142,9 +143,9 @@ class AbsensiService
     {
         $pesan = match (true) {
             ! $magang->isBerjalan() => 'Periode magang kamu belum mulai atau sudah berakhir.',
-            ! $magang->perusahaan->isHariKerja(today()) => 'Hari ini bukan hari kerja.',
+            ! Instansi::utama()->isHariKerja(today()) => 'Hari ini bukan hari kerja.',
             $this->hariIni($magang) !== null => 'Kamu sudah absen hari ini.',
-            $tipe === TipeAbsen::Wfh && ! $magang->perusahaan->isHariWfh(today()) => 'Hari ini bukan jadwal WFH.',
+            $tipe === TipeAbsen::Wfh && ! Instansi::utama()->isHariWfh(today()) => 'Hari ini bukan jadwal WFH.',
             default => null,
         };
 

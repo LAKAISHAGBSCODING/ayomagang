@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Publik;
 use App\Enums\StatusLowongan;
 use App\Http\Controllers\Controller;
 use App\Models\Lowongan;
+use App\Models\Ulasan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,7 +15,7 @@ class LowonganController extends Controller
     {
         $filter = $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
-            'kota' => ['nullable', 'string', 'max:100'],
+            'bidang' => ['nullable', 'string', 'max:100'],
             'sistem_kerja' => ['nullable', 'string', 'max:20'],
             'dibayar' => ['nullable', 'boolean'],
             'kampus' => ['nullable', 'boolean'],
@@ -22,23 +23,21 @@ class LowonganController extends Controller
         ]);
 
         return view('publik.lowongan.index', [
-            'lowongan' => Lowongan::terbuka()->saring($filter)->with('perusahaan')
+            'lowongan' => Lowongan::terbuka()->saring($filter)
                 ->latest()->paginate(12)->withQueryString(),
-            'daftarKota' => Lowongan::terbuka()->distinct()->orderBy('kota')->pluck('kota'),
+            'daftarBidang' => Lowongan::terbuka()->distinct()->orderBy('bidang')->pluck('bidang'),
             'filter' => $filter,
         ]);
     }
 
     public function show(Lowongan $lowongan): View
     {
-        $lowongan->load('perusahaan');
-
-        abort_if($lowongan->status === StatusLowongan::Draf || ! $lowongan->perusahaan->isDisetujui(), 404);
+        abort_if($lowongan->status === StatusLowongan::Draf, 404);
 
         return view('publik.lowongan.show', [
             'lowongan' => $lowongan,
             'sisaKuota' => $lowongan->sisaKuota(),
-            'rating' => $lowongan->perusahaan->ulasan()->where('is_tampil', true)->avg('rating'),
+            'rating' => Ulasan::where('is_tampil', true)->avg('rating'),
         ]);
     }
 }

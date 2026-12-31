@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DaftarRequest;
 use App\Models\User;
@@ -18,17 +19,14 @@ class DaftarController extends Controller
 
     public function store(DaftarRequest $request): RedirectResponse
     {
-        $user = User::create($request->validated());
-
-        if ($user->isPeserta()) {
-            $user->profil()->create();
-        }
+        // Yang mendaftar sendiri selalu peserta. Pembimbing dibuatkan admin.
+        $user = User::create([...$request->validated(), 'role' => Role::Peserta]);
+        $user->profil()->create();
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return $user->isPeserta()
-            ? redirect()->route('profil.edit')->with('sukses', 'Akun jadi. Lengkapi profil dan CV supaya bisa melamar.')
-            : redirect()->route('pembimbing.perusahaan.edit')->with('sukses', 'Akun jadi. Sekarang isi data perusahaan.');
+        return redirect()->route('profil.edit')
+            ->with('sukses', 'Akun jadi. Lengkapi profil dan CV supaya bisa melamar.');
     }
 }

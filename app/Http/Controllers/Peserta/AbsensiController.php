@@ -15,7 +15,7 @@ class AbsensiController extends Controller
 
     public function index(Request $request): View
     {
-        $magang = $request->user()->magangAktif()?->load('perusahaan');
+        $magang = $request->user()->magangAktif();
 
         return view('peserta.absensi', [
             'magang' => $magang,

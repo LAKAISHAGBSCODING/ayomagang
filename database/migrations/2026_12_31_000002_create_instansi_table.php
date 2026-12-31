@@ -2,28 +2,24 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('perusahaan', function (Blueprint $table) {
+        // Web ini dipakai satu instansi, jadi tabelnya selalu berisi satu baris.
+        Schema::create('instansi', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pemilik_id')->constrained('users')->restrictOnDelete();
             $table->string('nama');
-            $table->string('slug')->unique();
             $table->string('bidang');
-            $table->string('kota')->index();
+            $table->string('kota');
             $table->string('alamat');
             $table->string('website')->nullable();
             $table->text('deskripsi');
 
-            // Verifikasi oleh admin
-            $table->string('status', 20)->default('menunggu')->index();
-            $table->string('catatan_verifikasi')->nullable();
-
-            // Aturan absen, diatur oleh masing-masing perusahaan
+            // Aturan absen
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();
             $table->unsignedInteger('radius_meter')->default(300);
@@ -35,19 +31,22 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Satu perusahaan punya banyak pembimbing.
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('perusahaan_id')->nullable()->after('role')
-                ->constrained('perusahaan')->nullOnDelete();
-        });
+        // Isi awal, supaya web langsung jalan. Admin menggantinya di menu Instansi.
+        DB::table('instansi')->insert([
+            'nama' => 'Nama Instansi',
+            'bidang' => 'Bidang instansi',
+            'kota' => 'Kota',
+            'alamat' => 'Alamat instansi',
+            'deskripsi' => 'Ceritakan instansi ini di menu Instansi.',
+            'hari_kerja' => json_encode([1, 2, 3, 4, 5]),
+            'hari_wfh' => json_encode([]),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('perusahaan_id');
-        });
-
-        Schema::dropIfExists('perusahaan');
+        Schema::dropIfExists('instansi');
     }
 };

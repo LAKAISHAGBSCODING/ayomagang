@@ -2,14 +2,14 @@
 
 <a href="{{ route('lowongan.show', $lowongan) }}" class="kartu kartu-tekan flex flex-col gap-4 p-5">
     <div class="flex items-start gap-3">
-        <x-avatar :nama="$lowongan->perusahaan->nama" kotak />
+        <x-avatar :nama="$lowongan->judul" kotak />
         <div class="min-w-0">
             <h3 class="text-lg font-semibold leading-snug tracking-tight">{{ $lowongan->judul }}</h3>
-            <p class="truncate text-sm text-redup">{{ $lowongan->perusahaan->nama }}</p>
+            <p class="truncate text-sm text-redup">{{ $lowongan->bidang }}</p>
         </div>
     </div>
     <ul class="grid gap-1.5 text-sm text-tinta/80">
-        <li class="flex items-center gap-2"><x-ikon nama="lokasi" class="size-4 text-redup" /> {{ $lowongan->kota }}, {{ Str::lower($lowongan->sistem_kerja->label()) }}</li>
+        <li class="flex items-center gap-2"><x-ikon nama="laptop" class="size-4 text-redup" /> {{ $lowongan->sistem_kerja->label() }}</li>
         <li class="flex items-center gap-2"><x-ikon nama="jam" class="size-4 text-redup" /> {{ $lowongan->durasi_bulan }} bulan</li>
         <li class="flex items-center gap-2"><x-ikon nama="uang" class="size-4 text-redup" /> <x-uang-saku :lowongan="$lowongan" /></li>
     </ul>

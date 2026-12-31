@@ -108,7 +108,6 @@ class LamaranService
             Magang::create([
                 'lamaran_id' => $lamaran->id,
                 'lowongan_id' => $lowongan->id,
-                'perusahaan_id' => $lowongan->perusahaan_id,
                 'peserta_id' => $orang->id,
                 'pembimbing_id' => $pembimbingId,
                 'tanggal_mulai' => $lamaran->tanggal_mulai,

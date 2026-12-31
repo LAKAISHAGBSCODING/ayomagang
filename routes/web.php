@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', Publik\BerandaController::class)->name('beranda');
 Route::get('/lowongan', [Publik\LowonganController::class, 'index'])->name('lowongan.index');
 Route::get('/lowongan/{lowongan:slug}', [Publik\LowonganController::class, 'show'])->name('lowongan.show');
-Route::get('/perusahaan/{perusahaan:slug}', [Publik\PerusahaanController::class, 'show'])->name('perusahaan.show');
+Route::get('/tentang', Publik\TentangController::class)->name('tentang');
 
 /*
 |--------------------------------------------------------------------------
@@ -93,30 +93,17 @@ Route::middleware(['auth', 'aktif', 'role:peserta'])->prefix('peserta')->name('p
 Route::middleware(['auth', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->name('pembimbing.')->group(function () {
     Route::get('/', Pembimbing\DashboardController::class)->name('dashboard');
 
-    Route::get('/perusahaan', [Pembimbing\PerusahaanController::class, 'edit'])->name('perusahaan.edit');
-    Route::put('/perusahaan', [Pembimbing\PerusahaanController::class, 'update'])->name('perusahaan.update');
+    Route::resource('lowongan', Pembimbing\LowonganController::class)->except('show');
 
-    // Hanya untuk perusahaan yang sudah diverifikasi admin.
-    Route::middleware('perusahaan.disetujui')->group(function () {
-        Route::get('/aturan-absen', [Pembimbing\AturanAbsenController::class, 'edit'])->name('aturan-absen.edit');
-        Route::put('/aturan-absen', [Pembimbing\AturanAbsenController::class, 'update'])->name('aturan-absen.update');
+    Route::get('/lamaran', [Pembimbing\LamaranController::class, 'index'])->name('lamaran.index');
+    Route::get('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'show'])->name('lamaran.show');
+    Route::put('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'update'])->name('lamaran.update');
 
-        Route::get('/tim', [Pembimbing\TimController::class, 'index'])->name('tim.index');
-        Route::post('/tim', [Pembimbing\TimController::class, 'store'])->name('tim.store');
-
-        Route::resource('lowongan', Pembimbing\LowonganController::class)->except('show');
-
-        Route::get('/lamaran', [Pembimbing\LamaranController::class, 'index'])->name('lamaran.index');
-        Route::get('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'show'])->name('lamaran.show');
-        Route::put('/lamaran/{lamaran}', [Pembimbing\LamaranController::class, 'update'])->name('lamaran.update');
-
-        Route::get('/magang', [Pembimbing\MagangController::class, 'index'])->name('magang.index');
-        Route::get('/magang/{magang}', [Pembimbing\MagangController::class, 'show'])->name('magang.show');
-        Route::put('/magang/{magang}', [Pembimbing\MagangController::class, 'update'])->name('magang.update');
-        Route::put('/magang/{magang}/pembimbing', [Pembimbing\MagangController::class, 'gantiPembimbing'])->name('magang.pembimbing');
-        Route::put('/magang/{magang}/penilaian', [Pembimbing\PenilaianController::class, 'update'])->name('penilaian.update');
-        Route::post('/logbook/{logbook}/komentar', [Pembimbing\KomentarLogbookController::class, 'store'])->name('komentar.store');
-    });
+    Route::get('/magang', [Pembimbing\MagangController::class, 'index'])->name('magang.index');
+    Route::get('/magang/{magang}', [Pembimbing\MagangController::class, 'show'])->name('magang.show');
+    Route::put('/magang/{magang}', [Pembimbing\MagangController::class, 'update'])->name('magang.update');
+    Route::put('/magang/{magang}/penilaian', [Pembimbing\PenilaianController::class, 'update'])->name('penilaian.update');
+    Route::post('/logbook/{logbook}/komentar', [Pembimbing\KomentarLogbookController::class, 'store'])->name('komentar.store');
 });
 
 /*
@@ -127,9 +114,16 @@ Route::middleware(['auth', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->n
 Route::middleware(['auth', 'aktif', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
-    Route::get('/perusahaan', [Admin\PerusahaanController::class, 'index'])->name('perusahaan.index');
-    Route::get('/perusahaan/{perusahaan}', [Admin\PerusahaanController::class, 'show'])->name('perusahaan.show');
-    Route::put('/perusahaan/{perusahaan}', [Admin\PerusahaanController::class, 'update'])->name('perusahaan.update');
+    // Data instansi, aturan absen, dan tim pembimbing
+    Route::get('/instansi', [Admin\InstansiController::class, 'edit'])->name('instansi.edit');
+    Route::put('/instansi', [Admin\InstansiController::class, 'update'])->name('instansi.update');
+    Route::get('/aturan-absen', [Admin\AturanAbsenController::class, 'edit'])->name('aturan-absen.edit');
+    Route::put('/aturan-absen', [Admin\AturanAbsenController::class, 'update'])->name('aturan-absen.update');
+    Route::get('/tim', [Admin\TimController::class, 'index'])->name('tim.index');
+    Route::post('/tim', [Admin\TimController::class, 'store'])->name('tim.store');
+
+    Route::get('/magang', [Admin\MagangController::class, 'index'])->name('magang.index');
+    Route::put('/magang/{magang}', [Admin\MagangController::class, 'update'])->name('magang.update');
 
     Route::get('/pengguna', [Admin\PenggunaController::class, 'index'])->name('pengguna.index');
     Route::put('/pengguna/{pengguna}', [Admin\PenggunaController::class, 'update'])->name('pengguna.update');

@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('ulasan', function (Blueprint $table) {
             $table->id();
             $table->foreignId('magang_id')->unique()->constrained('magang')->cascadeOnDelete();
-            $table->foreignId('perusahaan_id')->constrained('perusahaan')->cascadeOnDelete();
             $table->unsignedTinyInteger('rating'); // 1 sampai 5
             $table->text('isi');
             $table->boolean('is_anonim')->default(false);

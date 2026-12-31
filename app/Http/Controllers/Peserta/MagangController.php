@@ -13,7 +13,7 @@ class MagangController extends Controller
     {
         return view('peserta.magang', [
             'magang' => $request->user()->magang()
-                ->with(['perusahaan', 'lowongan', 'pembimbing', 'penilaian', 'ulasan'])
+                ->with(['lowongan', 'pembimbing', 'penilaian', 'ulasan'])
                 ->latest('tanggal_mulai')->get(),
         ]);
     }

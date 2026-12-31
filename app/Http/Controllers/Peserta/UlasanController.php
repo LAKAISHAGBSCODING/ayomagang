@@ -19,7 +19,6 @@ class UlasanController extends Controller
 
         // Kalau sudah pernah mengulas, ulasannya diperbarui.
         $magang->ulasan()->updateOrCreate([], [
-            'perusahaan_id' => $magang->perusahaan_id,
             'rating' => $request->validated('rating'),
             'isi' => $request->validated('isi'),
             'is_anonim' => $request->boolean('is_anonim'),

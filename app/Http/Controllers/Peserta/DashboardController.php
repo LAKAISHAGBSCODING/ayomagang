@@ -15,7 +15,7 @@ class DashboardController extends Controller
     public function __invoke(Request $request, AbsensiService $absensiService): View
     {
         $user = $request->user()->load('profil');
-        $magang = $user->magangAktif()?->load(['perusahaan', 'lowongan', 'pembimbing']);
+        $magang = $user->magangAktif()?->load(['lowongan', 'pembimbing']);
 
         return view('peserta.dashboard', [
             'user' => $user,
@@ -25,10 +25,10 @@ class DashboardController extends Controller
             'logbookHariIni' => $magang?->logbook()->whereDate('tanggal', today())->first(),
             'jumlahLogbook' => $magang?->logbook()->count() ?? 0,
             'lamaran' => Lamaran::milikPeserta($user)->whereIn('status', StatusLamaran::yangBerjalan())
-                ->with('lowongan.perusahaan')->latest()->limit(5)->get(),
+                ->with('lowongan')->latest()->limit(5)->get(),
             'ajakan' => Lamaran::whereIn('status', StatusLamaran::yangBerjalan())
                 ->whereHas('anggota', fn ($q) => $q->where('user_id', $user->id)->where('konfirmasi', Konfirmasi::Menunggu))
-                ->with(['lowongan.perusahaan', 'ketua'])->get(),
+                ->with(['lowongan', 'ketua'])->get(),
         ]);
     }
 }

@@ -5,7 +5,7 @@
     @can('konfirmasi', $lamaran)
         <div class="mb-5 rounded-3xl bg-biru p-6 text-white">
             <p class="text-xl font-bold tracking-tight">Mau ikut kelompok ini?</p>
-            <p class="mt-1 text-white/90">Kalau setuju, CV kamu bisa dilihat perusahaan. Kamu ikut diterima atau ditolak bersama kelompok.</p>
+            <p class="mt-1 text-white/90">Kalau setuju, CV kamu bisa dilihat pembimbing. Kamu ikut diterima atau ditolak bersama kelompok.</p>
             <form method="POST" action="{{ route('peserta.lamaran.konfirmasi', $lamaran) }}" class="mt-5 flex flex-wrap gap-2">
                 @csrf @method('PUT')
                 {{-- Tombol dinonaktifkan setelah form terkirim, jadi nilainya tetap ikut. --}}
@@ -32,7 +32,7 @@
             <section class="kartu p-6">
                 <h2 class="judul-bagian">Isi lamaran</h2>
                 <dl class="grid gap-4 sm:grid-cols-2">
-                    <div><dt class="text-sm text-redup">Perusahaan</dt><dd class="font-medium"><a class="text-biru" href="{{ route('perusahaan.show', $lamaran->lowongan->perusahaan) }}">{{ $lamaran->lowongan->perusahaan->nama }}</a></dd></div>
+                    <div><dt class="text-sm text-redup">Bidang</dt><dd class="font-medium">{{ $lamaran->lowongan->bidang }}</dd></div>
                     <div><dt class="text-sm text-redup">Kode lamaran</dt><dd class="font-medium">{{ $lamaran->kode }}</dd></div>
                     <div class="sm:col-span-2"><dt class="text-sm text-redup">Periode</dt><dd class="font-medium">{{ $lamaran->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $lamaran->tanggal_selesai->translatedFormat('j M Y') }}</dd></div>
                     <div class="sm:col-span-2"><dt class="text-sm text-redup">Motivasi</dt><dd class="whitespace-pre-line">{{ $lamaran->motivasi }}</dd></div>

@@ -16,15 +16,14 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Semua file pribadi disimpan di storage privat dan hanya keluar lewat sini. */
 class BerkasController extends Controller
 {
-    /** CV hanya bisa dibuka pemiliknya, atau perusahaan yang dilamarnya. */
+    /** CV hanya bisa dibuka pemiliknya, atau pembimbing kalau dia melamar. */
     public function cv(Request $request, User $peserta): StreamedResponse
     {
         $user = $request->user();
 
-        // Teman yang baru diajak dan belum setuju, CV-nya belum boleh dilihat perusahaan.
-        $dilamar = $user->isPembimbing() && $user->perusahaan_id !== null && Lamaran::query()
+        // Teman yang baru diajak dan belum setuju, CV-nya belum boleh dilihat.
+        $dilamar = $user->isPembimbing() && Lamaran::query()
             ->whereHas('anggota', fn ($q) => $q->where('user_id', $peserta->id)->where('konfirmasi', Konfirmasi::Setuju))
-            ->milikPerusahaan($user->perusahaan_id)
             ->where('status', '!=', StatusLamaran::Dibatalkan)
             ->exists();
 

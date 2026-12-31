@@ -22,7 +22,7 @@ class LamaranController extends Controller
     {
         return view('peserta.lamaran.index', [
             'lamaran' => Lamaran::milikPeserta($request->user())
-                ->with(['lowongan.perusahaan', 'anggota'])->latest()->paginate(10),
+                ->with(['lowongan', 'anggota'])->latest()->paginate(10),
         ]);
     }
 
@@ -58,7 +58,7 @@ class LamaranController extends Controller
         Gate::authorize('lihat', $lamaran);
 
         return view('peserta.lamaran.show', [
-            'lamaran' => $lamaran->load(['lowongan.perusahaan', 'anggota.user', 'riwayat']),
+            'lamaran' => $lamaran->load(['lowongan', 'anggota.user', 'riwayat']),
         ]);
     }
 

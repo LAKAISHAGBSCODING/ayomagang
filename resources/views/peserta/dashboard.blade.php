@@ -2,7 +2,7 @@
     @foreach ($ajakan as $item)
         <div class="kartu mb-4 flex flex-wrap items-center gap-4 p-5">
             <x-ikon nama="orang" class="size-7 text-biru" />
-            <p class="min-w-52 flex-1"><strong>{{ $item->ketua->name }}</strong> mengajak kamu magang bareng sebagai {{ $item->lowongan->judul }} di {{ $item->lowongan->perusahaan->nama }}.</p>
+            <p class="min-w-52 flex-1"><strong>{{ $item->ketua->name }}</strong> mengajak kamu magang bareng sebagai {{ $item->lowongan->judul }}.</p>
             <a href="{{ route('peserta.lamaran.show', $item) }}" class="tombol tombol-lembut">Lihat ajakan</a>
         </div>
     @endforeach
@@ -21,7 +21,7 @@
                 </x-cincin>
                 <div class="min-w-48 flex-1">
                     <p class="text-2xl font-bold leading-tight tracking-tight">{{ $magang->lowongan->judul }}</p>
-                    <p class="mt-1 text-white/90">{{ $magang->perusahaan->nama }}</p>
+                    <p class="mt-1 text-white/90">{{ $instansi->nama }}</p>
                     <p class="mt-4 text-sm text-white/90">Pembimbing: {{ $magang->pembimbing->name }}<br>Selesai {{ $magang->tanggal_selesai->translatedFormat('j F Y') }}</p>
                 </div>
             </section>
@@ -37,7 +37,7 @@
                 <x-ikon nama="absen" class="size-6 text-biru" />
                 <span class="flex-1 font-medium">Absen</span>
                 @if ($absenHariIni === null)
-                    @if ($magang->isBerjalan() && $magang->perusahaan->isHariKerja(today())) <x-lencana warna="kuning">Belum absen</x-lencana> @else <x-lencana warna="abu">Libur</x-lencana> @endif
+                    @if ($magang->isBerjalan() && $instansi->isHariKerja(today())) <x-lencana warna="kuning">Belum absen</x-lencana> @else <x-lencana warna="abu">Libur</x-lencana> @endif
                 @elseif ($absenHariIni->tipe->isBekerja() && ! $absenHariIni->jam_pulang)
                     <x-lencana warna="biru">Masuk {{ substr($absenHariIni->jam_masuk, 0, 5) }}, belum pulang</x-lencana>
                 @else
@@ -53,7 +53,7 @@
             </a>
         </div>
     @elseif (! $user->punyaCv())
-        <x-kosong ikon="berkas" judul="Unggah CV dulu, yuk">Perusahaan melihat CV kamu saat menyeleksi lamaran.
+        <x-kosong ikon="berkas" judul="Unggah CV dulu, yuk">Pembimbing melihat CV kamu saat menyeleksi lamaran.
             <x-slot:aksi><a href="{{ route('profil.edit') }}" class="tombol tombol-utama mt-3">Lengkapi profil</a></x-slot:aksi></x-kosong>
     @elseif ($lamaran->isEmpty())
         <x-kosong ikon="cari" judul="Siap cari tempat magang">Lamaran yang kamu kirim akan tampil di sini.
@@ -65,8 +65,8 @@
         <div class="daftar">
             @foreach ($lamaran as $item)
                 <a href="{{ route('peserta.lamaran.show', $item) }}" class="baris">
-                    <x-avatar :nama="$item->lowongan->perusahaan->nama" kotak class="size-11" />
-                    <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ $item->lowongan->judul }}</span><span class="block truncate text-sm text-redup">{{ $item->lowongan->perusahaan->nama }}</span></span>
+                    <x-avatar :nama="$item->lowongan->judul" kotak class="size-11" />
+                    <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ $item->lowongan->judul }}</span><span class="block truncate text-sm text-redup">Dikirim {{ $item->created_at->translatedFormat('j M Y') }}</span></span>
                     <x-lencana :status="$item->status" />
                 </a>
             @endforeach

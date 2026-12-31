@@ -4,8 +4,8 @@
     <form method="POST" action="{{ route('peserta.lamaran.store', $lowongan) }}" enctype="multipart/form-data" class="grid max-w-2xl gap-5">
         @csrf
         <div class="kartu flex items-center gap-4 p-5">
-            <x-avatar :nama="$lowongan->perusahaan->nama" kotak />
-            <p><span class="block font-semibold">{{ $lowongan->judul }}</span><span class="text-redup">{{ $lowongan->perusahaan->nama }}, {{ $lowongan->durasi_bulan }} bulan</span></p>
+            <x-avatar :nama="$lowongan->judul" kotak />
+            <p><span class="block font-semibold">{{ $lowongan->judul }}</span><span class="text-redup">{{ $instansi->nama }}, {{ $lowongan->durasi_bulan }} bulan</span></p>
         </div>
 
         <div class="kartu grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
@@ -31,7 +31,7 @@
             </fieldset>
         @endif
 
-        <p class="px-1 text-redup">CV dari profil kamu ikut terkirim ke perusahaan ini.</p>
+        <p class="px-1 text-redup">CV dari profil kamu ikut terkirim ke {{ $instansi->nama }}.</p>
         <button class="tombol tombol-utama tombol-besar sm:justify-self-start">Kirim lamaran</button>
     </form>
 </x-layouts.app>

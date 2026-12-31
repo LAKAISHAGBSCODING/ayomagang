@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SeleksiRequest;
 use App\Models\Lamaran;
 use App\Models\Lowongan;
+use App\Models\User;
 use App\Services\LamaranService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,26 +22,25 @@ class LamaranController extends Controller
         $lowonganId = $request->integer('lowongan') ?: null;
 
         return view('pembimbing.lamaran.index', [
-            'lamaran' => Lamaran::milikPerusahaan($request->user()->perusahaan_id)
+            'lamaran' => Lamaran::query()
                 ->when($status, fn ($q) => $q->where('status', $status))
                 ->when($lowonganId, fn ($q) => $q->where('lowongan_id', $lowonganId))
                 ->with(['ketua.profil', 'lowongan', 'anggota'])
                 ->latest()->paginate(15)->withQueryString(),
-            'daftarLowongan' => Lowongan::where('perusahaan_id', $request->user()->perusahaan_id)
-                ->orderBy('judul')->pluck('judul', 'id'),
+            'daftarLowongan' => Lowongan::orderBy('judul')->pluck('judul', 'id'),
             'status' => $status,
             'lowonganId' => $lowonganId,
         ]);
     }
 
-    public function show(Request $request, Lamaran $lamaran): View
+    public function show(Lamaran $lamaran): View
     {
         Gate::authorize('kelola', $lamaran);
 
         return view('pembimbing.lamaran.show', [
             'lamaran' => $lamaran->load(['lowongan', 'anggota.user.profil', 'riwayat.user']),
             'sisaKuota' => $lamaran->lowongan->sisaKuota(),
-            'tim' => $request->user()->perusahaan->pembimbing()->where('is_aktif', true)->orderBy('name')->get(),
+            'tim' => User::pembimbingAktif()->get(),
         ]);
     }
 

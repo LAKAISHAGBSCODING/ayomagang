@@ -9,14 +9,7 @@
             <p class="text-lg font-bold tracking-tight">{{ $magang->lowongan->judul }} <x-lencana :status="$magang->status" class="ml-1 align-middle" /></p>
             <p class="text-redup">{{ collect([$magang->peserta->profil?->jurusan, $magang->peserta->profil?->kampus])->filter()->implode(', ') }}<br>{{ $magang->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $magang->tanggal_selesai->translatedFormat('j M Y') }}</p>
         </div>
-        @can('aturPembimbing', $magang)
-            <form method="POST" action="{{ route('pembimbing.magang.pembimbing', $magang) }}" class="min-w-56">
-                @csrf @method('PUT')
-                <x-pilih nama="pembimbing_id" label="Pembimbing" :opsi="$tim->pluck('name', 'id')" :nilai="$magang->pembimbing_id" data-langsung />
-            </form>
-        @else
-            <p><span class="block text-sm text-redup">Pembimbing</span>{{ $magang->pembimbing->name }}</p>
-        @endcan
+        <p><span class="block text-sm text-redup">Pembimbing</span>{{ $magang->pembimbing->name }}</p>
     </section>
 
     <x-rekap :rekap="$rekap" />

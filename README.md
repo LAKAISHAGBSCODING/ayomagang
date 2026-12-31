@@ -1,16 +1,16 @@
 # ayomagang
 
-Platform magang open source. Peserta mencari lowongan, melamar, absen, dan mengisi logbook. Perusahaan menyeleksi, membimbing, dan memberi nilai. Bisa dipakai banyak perusahaan sekaligus, atau dipasang sendiri untuk satu kantor.
+Web magang open source untuk satu instansi. Peserta mencari lowongan, melamar, absen, dan mengisi logbook. Pembimbing menyeleksi, membimbing, dan memberi nilai. Admin mengatur data instansi dan tim pembimbing.
 
 ## Fitur
 
 | Peserta | Pembimbing | Admin |
 |---|---|---|
-| Cari dan saring lowongan | Kelola lowongan | Verifikasi perusahaan |
-| Lamar sendiri atau berkelompok | Seleksi dan jadwal wawancara | Kelola pengguna |
-| Lacak status lamaran | Atur lokasi, jam, dan hari WFH | Moderasi ulasan |
-| Absen dengan kamera dan lokasi | Pantau absen, komentari logbook | |
-| Logbook, nilai, laporan PDF | Beri nilai, tambah pembimbing lain | |
+| Cari dan saring lowongan | Kelola lowongan | Atur data instansi |
+| Lamar sendiri atau berkelompok | Seleksi dan jadwal wawancara | Atur lokasi, jam, dan hari WFH |
+| Lacak status lamaran | Pantau absen, komentari logbook | Tambah pembimbing dan pindahkan bimbingan |
+| Absen dengan kamera dan lokasi | Beri nilai | Kelola pengguna |
+| Logbook, nilai, laporan PDF | | Moderasi ulasan |
 | Ulas tempat magang | | |
 
 ## Yang dibutuhkan
@@ -56,8 +56,8 @@ Semua password-nya `password`.
 
 | Role | Email | Isi |
 |---|---|---|
-| Admin | admin@example.com | Ada satu perusahaan menunggu verifikasi |
-| Pembimbing (pemilik) | rina@example.com | Ada pelamar baru dan jadwal wawancara |
+| Admin | admin@example.com | Mengatur instansi "iPhone Dev" (contoh) |
+| Pembimbing | rina@example.com | Ada pelamar baru dan jadwal wawancara |
 | Pembimbing | hendra@example.com | Sedang membimbing satu peserta |
 | Peserta | sari@example.com | Sedang magang |
 | Peserta | yoga@example.com | Diajak masuk satu kelompok |
@@ -97,6 +97,7 @@ Untuk memperbarui: `git pull && bash deploy.sh`.
 ## Sebelum dipakai sungguhan
 
 - Isi `APP_ENV=production` dan `APP_DEBUG=false`, lalu pakai https.
+- Isi data instansi dan aturan absen di menu **Instansi**.
 - Buat akun admin dengan `php artisan admin:buat`.
 - Data contoh hanya bisa dipasang kalau `CONTOH_PASSWORD` di `.env` sudah diisi password sendiri.
 - Cadangkan database dan folder `storage/app/private`. CV, surat, dan foto absen ada di sana.

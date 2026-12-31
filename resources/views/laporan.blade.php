@@ -13,7 +13,7 @@
         <p class="mt-1 text-redup">Dicetak {{ now()->translatedFormat('j F Y') }}</p>
 
         <dl class="mt-8 grid gap-x-8 gap-y-3 border-y border-garis py-6 sm:grid-cols-2 print:grid-cols-2">
-            @foreach (['Nama' => $magang->peserta->name, 'NIM / NPM / NIS' => $magang->peserta->profil?->nim, 'Kampus atau sekolah' => $magang->peserta->profil?->kampus, 'Jurusan' => $magang->peserta->profil?->jurusan, 'Tempat magang' => $magang->perusahaan->nama, 'Posisi' => $magang->lowongan->judul, 'Periode' => $magang->tanggal_mulai->translatedFormat('j M Y').' – '.$magang->tanggal_selesai->translatedFormat('j M Y'), 'Pembimbing' => $magang->pembimbing->name] as $label => $isi)
+            @foreach (['Nama' => $magang->peserta->name, 'NIM / NPM / NIS' => $magang->peserta->profil?->nim, 'Kampus atau sekolah' => $magang->peserta->profil?->kampus, 'Jurusan' => $magang->peserta->profil?->jurusan, 'Tempat magang' => $instansi->nama, 'Posisi' => $magang->lowongan->judul, 'Periode' => $magang->tanggal_mulai->translatedFormat('j M Y').' – '.$magang->tanggal_selesai->translatedFormat('j M Y'), 'Pembimbing' => $magang->pembimbing->name] as $label => $isi)
                 <div><dt class="text-sm text-redup">{{ $label }}</dt><dd class="font-semibold">{{ $isi ?: '–' }}</dd></div>
             @endforeach
         </dl>

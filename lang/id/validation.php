@@ -80,7 +80,6 @@ return [
         'pembimbing_id' => 'pembimbing',
         'kerja_sama' => 'kerja sama',
         'kemampuan_teknis' => 'kemampuan teknis',
-        'catatan_verifikasi' => 'alasan',
     ],
 
     'values' => [

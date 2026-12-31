@@ -1,15 +1,15 @@
-<x-layouts.publik :judul="$lowongan->judul.' di '.$lowongan->perusahaan->nama" :deskripsi="Str::limit($lowongan->deskripsi, 150)">
+<x-layouts.publik :judul="$lowongan->judul.' di '.$instansi->nama" :deskripsi="Str::limit($lowongan->deskripsi, 150)">
     <div class="wadah pt-4">
         <a href="{{ route('lowongan.index') }}" class="-ml-1 mb-3 inline-flex min-h-11 items-center gap-0.5 font-medium text-biru"><x-ikon nama="kiri" /> Semua lowongan</a>
 
         <div class="grid items-start gap-5 lg:grid-cols-[1fr_21rem]">
             <article class="kartu p-6 sm:p-9">
                 <div class="flex items-start gap-4">
-                    <x-avatar :nama="$lowongan->perusahaan->nama" kotak class="size-14" />
+                    <x-avatar :nama="$lowongan->judul" kotak class="size-14" />
                     <div>
                         <h1 class="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{{ $lowongan->judul }}</h1>
-                        <a href="{{ route('perusahaan.show', $lowongan->perusahaan) }}" class="mt-1 inline-flex flex-wrap items-center gap-x-2 font-medium text-biru">
-                            {{ $lowongan->perusahaan->nama }}
+                        <a href="{{ route('tentang') }}" class="mt-1 inline-flex flex-wrap items-center gap-x-2 font-medium text-biru">
+                            {{ $instansi->nama }}
                             @if ($rating) <span class="inline-flex items-center gap-1 text-sm text-tinta"><x-ikon nama="bintang" class="size-4 fill-kuning text-kuning" /> {{ number_format($rating, 1, ',') }}</span> @endif
                         </a>
                     </div>
@@ -24,7 +24,7 @@
             <aside class="kartu p-6 lg:sticky lg:top-22">
                 <dl class="grid gap-4">
                     @foreach ([
-                        ['lokasi', 'Lokasi', $lowongan->kota],
+                        ['lokasi', 'Lokasi', $instansi->alamat.', '.$instansi->kota],
                         ['laptop', 'Sistem kerja', $lowongan->sistem_kerja->label()],
                         ['jam', 'Durasi', $lowongan->durasi_bulan.' bulan'],
                         ['topi', 'Untuk KP / tugas kampus', $lowongan->bisa_untuk_kampus ? 'Bisa' : 'Tidak bisa'],

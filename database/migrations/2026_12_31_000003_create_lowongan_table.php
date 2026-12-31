@@ -10,12 +10,10 @@ return new class extends Migration
     {
         Schema::create('lowongan', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('perusahaan_id')->constrained('perusahaan')->cascadeOnDelete();
             $table->foreignId('dibuat_oleh')->constrained('users')->restrictOnDelete();
             $table->string('judul');
             $table->string('slug')->unique();
             $table->string('bidang')->index();
-            $table->string('kota')->index();
             $table->string('sistem_kerja', 20);
             $table->unsignedInteger('uang_saku')->nullable(); // null = tidak dibayar
             $table->unsignedTinyInteger('durasi_bulan');

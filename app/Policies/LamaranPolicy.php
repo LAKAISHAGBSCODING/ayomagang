@@ -13,10 +13,10 @@ class LamaranPolicy
         return $this->ikut($user, $lamaran) || $this->kelola($user, $lamaran);
     }
 
-    /** Pembimbing dari perusahaan yang dilamar. */
+    /** Semua pembimbing boleh menyeleksi pelamar. */
     public function kelola(User $user, Lamaran $lamaran): bool
     {
-        return $user->isPembimbing() && $user->perusahaan_id === $lamaran->lowongan->perusahaan_id;
+        return $user->isPembimbing();
     }
 
     /** Hanya ketua yang boleh membatalkan, selama proses belum selesai. */

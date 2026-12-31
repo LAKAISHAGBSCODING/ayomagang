@@ -11,7 +11,6 @@ class Ulasan extends Model
 
     protected $fillable = [
         'magang_id',
-        'perusahaan_id',
         'rating',
         'isi',
         'is_anonim',
@@ -29,11 +28,6 @@ class Ulasan extends Model
     public function magang(): BelongsTo
     {
         return $this->belongsTo(Magang::class, 'magang_id');
-    }
-
-    public function perusahaan(): BelongsTo
-    {
-        return $this->belongsTo(Perusahaan::class, 'perusahaan_id');
     }
 
     public function namaPenulis(): string

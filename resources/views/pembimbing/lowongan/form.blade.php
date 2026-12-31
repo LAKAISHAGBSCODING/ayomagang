@@ -10,8 +10,7 @@
 
         <section class="kartu grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
             <x-input nama="judul" label="Posisi" :nilai="$lowongan->judul" placeholder="Contoh: Web Developer" kelas="sm:col-span-2" />
-            <x-input nama="bidang" label="Bidang" :nilai="$lowongan->bidang" placeholder="Contoh: Teknologi" />
-            <x-input nama="kota" label="Kota" :nilai="$lowongan->kota" />
+            <x-input nama="bidang" label="Bidang" :nilai="$lowongan->bidang" placeholder="Contoh: Teknologi" kelas="sm:col-span-2" />
             <x-area nama="deskripsi" label="Yang akan dikerjakan" :nilai="$lowongan->deskripsi" baris="6" minlength="30" kelas="sm:col-span-2" />
             <x-area nama="persyaratan" label="Persyaratan" :nilai="$lowongan->persyaratan" baris="5" bantuan="Tulis satu syarat per baris." kelas="sm:col-span-2" />
         </section>

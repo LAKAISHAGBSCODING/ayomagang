@@ -16,7 +16,6 @@ class Magang extends Model
     protected $fillable = [
         'lamaran_id',
         'lowongan_id',
-        'perusahaan_id',
         'peserta_id',
         'pembimbing_id',
         'tanggal_mulai',
@@ -41,11 +40,6 @@ class Magang extends Model
     public function lowongan(): BelongsTo
     {
         return $this->belongsTo(Lowongan::class, 'lowongan_id');
-    }
-
-    public function perusahaan(): BelongsTo
-    {
-        return $this->belongsTo(Perusahaan::class, 'perusahaan_id');
     }
 
     public function peserta(): BelongsTo

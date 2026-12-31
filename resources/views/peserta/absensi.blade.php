@@ -1,7 +1,7 @@
 @php
     use App\Enums\TipeAbsen;
-    $bisaAbsen = $magang && ! $hariIni && $magang->isBerjalan() && $magang->perusahaan->isHariKerja(today());
-    $tipeTersedia = $magang?->perusahaan->isHariWfh(today()) ? TipeAbsen::cases() : [TipeAbsen::Wfo, TipeAbsen::Izin, TipeAbsen::Sakit];
+    $bisaAbsen = $magang && ! $hariIni && $magang->isBerjalan() && $instansi->isHariKerja(today());
+    $tipeTersedia = $instansi->isHariWfh(today()) ? TipeAbsen::cases() : [TipeAbsen::Wfo, TipeAbsen::Izin, TipeAbsen::Sakit];
 @endphp
 
 <x-layouts.app judul="Absen">
@@ -16,7 +16,7 @@
                 <div class="grid content-start gap-5">
                     <div>
                         <p class="text-xl font-bold tracking-tight">{{ now()->translatedFormat('l, j F') }}</p>
-                        <p class="text-redup">Jam masuk {{ substr($magang->perusahaan->jam_masuk, 0, 5) }}, toleransi {{ $magang->perusahaan->toleransi_menit }} menit.</p>
+                        <p class="text-redup">Jam masuk {{ substr($instansi->jam_masuk, 0, 5) }}, toleransi {{ $instansi->toleransi_menit }} menit.</p>
                     </div>
                     <fieldset>
                         <legend class="sr-only">Jenis absen</legend>
@@ -29,7 +29,7 @@
 
                     <div data-tampil="tipe=wfo" class="grid gap-3">
                         <input type="hidden" name="latitude"><input type="hidden" name="longitude">
-                        <div class="peta" data-peta="lihat" data-lat="{{ $magang->perusahaan->latitude }}" data-lng="{{ $magang->perusahaan->longitude }}" data-radius="{{ $magang->perusahaan->radius_meter }}"></div>
+                        <div class="peta" data-peta="lihat" data-lat="{{ $instansi->latitude }}" data-lng="{{ $instansi->longitude }}" data-radius="{{ $instansi->radius_meter }}"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="flex-1 text-sm text-redup" data-status-lokasi role="status">Lokasi belum terbaca.</p>
                             <button type="button" class="tombol tombol-lembut" data-cari-lokasi><x-ikon nama="lokasi" /> Baca ulang</button>

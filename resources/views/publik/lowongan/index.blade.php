@@ -4,10 +4,10 @@
 
         <form class="mt-5 grid gap-3" role="search">
             <div class="grid gap-3 md:grid-cols-[1fr_13rem_13rem_auto]">
-                <input name="cari" type="search" value="{{ $filter['cari'] ?? '' }}" placeholder="Posisi, bidang, perusahaan" aria-label="Cari" class="isian">
-                <select name="kota" aria-label="Kota" class="isian" data-langsung>
-                    <option value="">Semua kota</option>
-                    @foreach ($daftarKota as $kota) <option @selected(($filter['kota'] ?? '') === $kota)>{{ $kota }}</option> @endforeach
+                <input name="cari" type="search" value="{{ $filter['cari'] ?? '' }}" placeholder="Posisi atau bidang" aria-label="Cari" class="isian">
+                <select name="bidang" aria-label="Bidang" class="isian" data-langsung>
+                    <option value="">Semua bidang</option>
+                    @foreach ($daftarBidang as $bidang) <option @selected(($filter['bidang'] ?? '') === $bidang)>{{ $bidang }}</option> @endforeach
                 </select>
                 <select name="sistem_kerja" aria-label="Sistem kerja" class="isian" data-langsung>
                     <option value="">Semua sistem kerja</option>

@@ -4,10 +4,10 @@ namespace Tests;
 
 use App\Enums\Role;
 use App\Enums\StatusMagang;
+use App\Models\Instansi;
 use App\Models\Lamaran;
 use App\Models\Lowongan;
 use App\Models\Magang;
-use App\Models\Perusahaan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
@@ -27,6 +27,8 @@ abstract class TestCase extends BaseTestCase
 
         // Semua tes berjalan seolah-olah hari Senin jam 07.50.
         $this->travelTo('2027-02-01 07:50:00');
+
+        Instansi::utama()->update(['latitude' => -6.9147, 'longitude' => 107.6098, 'hari_wfh' => [5]]);
     }
 
     protected function buatUser(Role $role, array $data = []): User
@@ -49,42 +51,13 @@ abstract class TestCase extends BaseTestCase
         return $user;
     }
 
-    protected function buatPerusahaan(array $data = []): Perusahaan
+    protected function buatLowongan(array $data = []): Lowongan
     {
-        $pemilik = $this->buatUser(Role::Pembimbing);
-
-        $perusahaan = Perusahaan::create([
-            'pemilik_id' => $pemilik->id,
-            'nama' => 'PT Contoh',
-            'slug' => Str::lower(Str::random(8)),
-            'bidang' => 'Teknologi',
-            'kota' => 'Bandung',
-            'alamat' => 'Jalan Contoh',
-            'deskripsi' => 'Perusahaan contoh untuk pengujian.',
-            'status' => 'disetujui',
-            'latitude' => -6.9147,
-            'longitude' => 107.6098,
-            'hari_kerja' => [1, 2, 3, 4, 5],
-            'hari_wfh' => [5],
-            ...$data,
-        ])->fresh();
-
-        $pemilik->update(['perusahaan_id' => $perusahaan->id]);
-
-        return $perusahaan;
-    }
-
-    protected function buatLowongan(?Perusahaan $perusahaan = null, array $data = []): Lowongan
-    {
-        $perusahaan ??= $this->buatPerusahaan();
-
         return Lowongan::create([
-            'perusahaan_id' => $perusahaan->id,
-            'dibuat_oleh' => $perusahaan->pemilik_id,
+            'dibuat_oleh' => $this->buatUser(Role::Pembimbing)->id,
             'judul' => 'Web Developer',
             'slug' => Str::lower(Str::random(8)),
             'bidang' => 'Teknologi',
-            'kota' => 'Bandung',
             'sistem_kerja' => 'wfo',
             'uang_saku' => null,
             'durasi_bulan' => 3,
@@ -96,6 +69,11 @@ abstract class TestCase extends BaseTestCase
             'status' => 'buka',
             ...$data,
         ])->fresh();
+    }
+
+    protected function pembuat(Lowongan $lowongan): User
+    {
+        return User::findOrFail($lowongan->dibuat_oleh);
     }
 
     protected function isiLamaran(array $data = []): array
@@ -119,16 +97,15 @@ abstract class TestCase extends BaseTestCase
     }
 
     /** Magang aktif yang mulai Senin lalu. */
-    protected function buatMagang(?Perusahaan $perusahaan = null): Magang
+    protected function buatMagang(): Magang
     {
-        $lowongan = $this->buatLowongan($perusahaan);
+        $lowongan = $this->buatLowongan();
         $peserta = $this->buatPeserta();
         $lamaran = $this->kirimLamaran($peserta, $lowongan);
 
         return Magang::create([
             'lamaran_id' => $lamaran->id,
             'lowongan_id' => $lowongan->id,
-            'perusahaan_id' => $lowongan->perusahaan_id,
             'peserta_id' => $peserta->id,
             'pembimbing_id' => $lowongan->dibuat_oleh,
             'tanggal_mulai' => today()->subWeek(),

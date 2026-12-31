@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('lamaran_id')->constrained('lamaran')->restrictOnDelete();
             $table->foreignId('lowongan_id')->constrained('lowongan')->restrictOnDelete();
-            $table->foreignId('perusahaan_id')->constrained('perusahaan')->restrictOnDelete();
             $table->foreignId('peserta_id')->constrained('users')->restrictOnDelete();
             $table->foreignId('pembimbing_id')->constrained('users')->restrictOnDelete();
             $table->date('tanggal_mulai');

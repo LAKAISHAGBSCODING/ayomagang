@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\Role;
 use App\Enums\StatusMagang;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -17,7 +17,6 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'perusahaan_id',
         'no_hp',
         'is_aktif',
     ];
@@ -39,12 +38,6 @@ class User extends Authenticatable
     public function profil(): HasOne
     {
         return $this->hasOne(ProfilPeserta::class, 'user_id');
-    }
-
-    /** Perusahaan tempat pembimbing bekerja. */
-    public function perusahaan(): BelongsTo
-    {
-        return $this->belongsTo(Perusahaan::class, 'perusahaan_id');
     }
 
     /** Magang yang diikuti (untuk peserta). */
@@ -74,10 +67,10 @@ class User extends Authenticatable
         return $this->role === Role::Peserta;
     }
 
-    /** Pembimbing yang mendaftarkan perusahaan, boleh mengatur perusahaan dan tim. */
-    public function isPemilikPerusahaan(): bool
+    /** Pembimbing yang akunnya aktif, untuk pilihan di form. */
+    public function scopePembimbingAktif(Builder $query): void
     {
-        return $this->perusahaan !== null && $this->perusahaan->pemilik_id === $this->id;
+        $query->where('role', Role::Pembimbing)->where('is_aktif', true)->orderBy('name');
     }
 
     public function magangAktif(): ?Magang

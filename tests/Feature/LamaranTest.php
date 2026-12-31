@@ -13,12 +13,12 @@ class LamaranTest extends TestCase
     {
         $lowongan = $this->buatLowongan();
         [$ketua, $setuju, $diam] = [$this->buatPeserta(), $this->buatPeserta(), $this->buatPeserta()];
-        $pembimbing = $lowongan->perusahaan->pemilik->fresh();
+        $pembimbing = $this->pembuat($lowongan);
 
         $lamaran = $this->kirimLamaran($ketua, $lowongan, ['anggota' => [$setuju->email, $diam->email, '']]);
         $this->assertSame(3, $lamaran->anggota()->count());
 
-        // CV teman yang belum setuju tidak boleh dilihat perusahaan.
+        // CV teman yang belum setuju tidak boleh dilihat pembimbing.
         $this->actingAs($pembimbing)->get(route('berkas.cv', $setuju))->assertForbidden();
         $this->actingAs($setuju)->put(route('peserta.lamaran.konfirmasi', $lamaran), ['konfirmasi' => 'setuju'])->assertSessionHasNoErrors();
         $this->actingAs($pembimbing)->get(route('berkas.cv', $setuju))->assertOk();
@@ -33,8 +33,8 @@ class LamaranTest extends TestCase
 
     public function test_tidak_bisa_menerima_melebihi_kuota(): void
     {
-        $lowongan = $this->buatLowongan(null, ['kuota' => 1]);
-        $pembimbing = $lowongan->perusahaan->pemilik->fresh();
+        $lowongan = $this->buatLowongan(['kuota' => 1]);
+        $pembimbing = $this->pembuat($lowongan);
         $satu = $this->kirimLamaran($this->buatPeserta(), $lowongan);
         $dua = $this->kirimLamaran($this->buatPeserta(), $lowongan);
         $terima = ['status' => 'diterima', 'pembimbing_id' => $pembimbing->id];
@@ -49,7 +49,7 @@ class LamaranTest extends TestCase
     public function test_status_tidak_bisa_mundur_dan_menolak_wajib_ada_alasan(): void
     {
         $lowongan = $this->buatLowongan();
-        $pembimbing = $lowongan->perusahaan->pemilik->fresh();
+        $pembimbing = $this->pembuat($lowongan);
         $lamaran = $this->kirimLamaran($this->buatPeserta(), $lowongan);
         $url = route('pembimbing.lamaran.update', $lamaran);
 
@@ -62,11 +62,11 @@ class LamaranTest extends TestCase
         $this->assertSame(3, $lamaran->riwayat()->count());
     }
 
-    public function test_perusahaan_lain_tidak_bisa_melihat_pelamar(): void
+    public function test_peserta_lain_tidak_bisa_melihat_lamaran(): void
     {
         $peserta = $this->buatPeserta();
         $lamaran = $this->kirimLamaran($peserta, $this->buatLowongan());
-        $orangLain = $this->buatPerusahaan()->pemilik->fresh();
+        $orangLain = $this->buatPeserta();
 
         $this->actingAs($orangLain)->get(route('pembimbing.lamaran.show', $lamaran))->assertForbidden();
         $this->actingAs($orangLain)->put(route('pembimbing.lamaran.update', $lamaran), ['status' => 'ditinjau'])->assertForbidden();
@@ -74,13 +74,13 @@ class LamaranTest extends TestCase
         $this->actingAs($this->buatPeserta())->get(route('peserta.lamaran.show', $lamaran))->assertForbidden();
     }
 
-    public function test_pembimbing_dari_perusahaan_lain_tidak_bisa_ditugaskan(): void
+    public function test_hanya_pembimbing_yang_bisa_ditugaskan(): void
     {
         $lowongan = $this->buatLowongan();
         $lamaran = $this->kirimLamaran($this->buatPeserta(), $lowongan);
 
-        $this->actingAs($lowongan->perusahaan->pemilik->fresh())
-            ->put(route('pembimbing.lamaran.update', $lamaran), ['status' => 'diterima', 'pembimbing_id' => $this->buatPerusahaan()->pemilik_id])
+        $this->actingAs($this->pembuat($lowongan))
+            ->put(route('pembimbing.lamaran.update', $lamaran), ['status' => 'diterima', 'pembimbing_id' => $this->buatPeserta()->id])
             ->assertSessionHasErrors('pembimbing_id');
     }
 

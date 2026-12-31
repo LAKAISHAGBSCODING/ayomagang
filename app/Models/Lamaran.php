@@ -68,12 +68,6 @@ class Lamaran extends Model
         $query->whereHas('anggota', fn (Builder $q) => $q->where('user_id', $user->id));
     }
 
-    /** Lamaran yang masuk ke sebuah perusahaan. */
-    public function scopeMilikPerusahaan(Builder $query, int $perusahaanId): void
-    {
-        $query->whereHas('lowongan', fn (Builder $q) => $q->where('perusahaan_id', $perusahaanId));
-    }
-
     public function isKelompok(): bool
     {
         return $this->anggota->count() > 1;

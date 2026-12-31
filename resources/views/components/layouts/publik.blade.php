@@ -6,6 +6,7 @@
             <x-logo />
             <nav class="ml-auto flex items-center gap-1 sm:gap-2" aria-label="Menu utama">
                 <a href="{{ route('lowongan.index') }}" class="tombol tombol-polos max-sm:hidden">Lowongan</a>
+                <a href="{{ route('tentang') }}" class="tombol tombol-polos max-sm:hidden">Tentang</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="tombol tombol-utama">Dashboard</a>
                 @else

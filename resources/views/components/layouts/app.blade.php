@@ -17,11 +17,11 @@
             ['pembimbing.lowongan.index', 'Lowongan', 'koper', 'pembimbing.lowongan.*'],
             ['pembimbing.lamaran.index', 'Pelamar', 'berkas', 'pembimbing.lamaran.*'],
             ['pembimbing.magang.index', 'Magang', 'topi', 'pembimbing.magang.*'],
-            ['pembimbing.perusahaan.edit', 'Perusahaan', 'gedung', ['pembimbing.perusahaan.*', 'pembimbing.aturan-absen.*', 'pembimbing.tim.*']],
         ],
         'admin' => [
             ['admin.dashboard', 'Beranda', 'rumah', 'admin.dashboard'],
-            ['admin.perusahaan.index', 'Perusahaan', 'gedung', 'admin.perusahaan.*'],
+            ['admin.magang.index', 'Magang', 'topi', 'admin.magang.*'],
+            ['admin.instansi.edit', 'Instansi', 'gedung', ['admin.instansi.*', 'admin.aturan-absen.*', 'admin.tim.*']],
             ['admin.pengguna.index', 'Pengguna', 'orang', 'admin.pengguna.*'],
             ['admin.ulasan.index', 'Ulasan', 'bintang', 'admin.ulasan.*'],
         ],

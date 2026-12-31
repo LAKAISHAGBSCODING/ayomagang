@@ -15,7 +15,6 @@ class LowonganRequest extends FormRequest
         return [
             'judul' => ['required', 'string', 'max:150'],
             'bidang' => ['required', 'string', 'max:100'],
-            'kota' => ['required', 'string', 'max:100'],
             'sistem_kerja' => ['required', Rule::enum(SistemKerja::class)],
             'dibayar' => ['required', 'boolean'],
             'uang_saku' => ['nullable', 'required_if_accepted:dibayar', 'integer', 'between:1,100000000'],

@@ -2,7 +2,6 @@
 
 use App\Http\Middleware\AkunAktif;
 use App\Http\Middleware\CekRole;
-use App\Http\Middleware\PerusahaanDisetujui;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,7 +17,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'aktif' => AkunAktif::class,
             'role' => CekRole::class,
-            'perusahaan.disetujui' => PerusahaanDisetujui::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('masuk'));

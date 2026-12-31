@@ -21,7 +21,7 @@ class PenggunaController extends Controller
                 ->when($cari, fn ($q) => $q->where(
                     fn ($q) => $q->where('name', 'like', "%{$cari}%")->orWhere('email', 'like', "%{$cari}%")
                 ))
-                ->with('perusahaan')->latest()->paginate(20)->withQueryString(),
+                ->latest()->paginate(20)->withQueryString(),
             'role' => $role,
             'cari' => $cari,
         ]);
