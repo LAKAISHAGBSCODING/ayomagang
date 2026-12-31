@@ -1,0 +1,47 @@
+# Setiap perubahan di branch main dites, lalu dikirim ke hosting.
+# Butuh dua secret di Settings > Secrets and variables > Actions:
+#   FTP_USERNAME dan FTP_PASSWORD
+name: Tes dan deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Satu deploy pada satu waktu. Yang sedang berjalan tidak diputus di tengah jalan.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  tes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-interaction --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  deploy:
+    needs: tes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan file
+        run: bash hosting/siapkan.sh "$RUNNER_TEMP/htdocs"
+      - name: Kirim file yang berubah
+        env:
+          AYO_ROOT: ${{ runner.temp }}/htdocs
+          AYO_USER: ${{ secrets.FTP_USERNAME }}
+          AYO_PASS: ${{ secrets.FTP_PASSWORD }}
+          AYO_CA: /etc/ssl/certs/ca-certificates.crt
+        run: |
+          if [ -z "$AYO_USER" ] || [ -z "$AYO_PASS" ]; then
+            echo "::notice::Deploy dilewati karena FTP_USERNAME dan FTP_PASSWORD belum diisi."
+            exit 0
+          fi
+          php hosting/unggah.php

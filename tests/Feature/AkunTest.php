@@ -39,7 +39,7 @@ class AkunTest extends TestCase
     public function test_akun_nonaktif_dikeluarkan(): void
     {
         $peserta = $this->buatPeserta();
-        $this->actingAs($this->buatUser(Role::Admin))->put(route('admin.pengguna.update', $peserta));
+        $this->actingAs($this->buatUser(Role::Admin))->put(route('admin.pengguna.update', $peserta), ['name' => 'A', 'email' => $peserta->email, 'role' => 'peserta', 'is_aktif' => 0]);
 
         $this->actingAs($peserta->fresh())->get('/peserta')->assertRedirect(route('masuk'));
         $this->assertGuest();

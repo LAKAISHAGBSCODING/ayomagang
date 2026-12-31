@@ -5,12 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\Role;
 use App\Enums\StatusMagang;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\TimRequest;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/** Pembimbing bisa lebih dari satu, akunnya dibuatkan admin. */
+/** Daftar pembimbing. Akunnya ditambah dan diubah lewat menu Pengguna. */
 class TimController extends Controller
 {
     public function index(): View
@@ -20,12 +18,5 @@ class TimController extends Controller
                 ->withCount(['bimbingan' => fn ($q) => $q->where('status', StatusMagang::Aktif)])
                 ->orderBy('name')->get(),
         ]);
-    }
-
-    public function store(TimRequest $request): RedirectResponse
-    {
-        User::create([...$request->validated(), 'role' => Role::Pembimbing]);
-
-        return back()->with('sukses', 'Pembimbing ditambahkan.');
     }
 }

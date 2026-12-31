@@ -30,7 +30,7 @@ class HalamanTest extends TestCase
             'rina' => ['/pembimbing',
                 '/pembimbing/pendaftaran', '/pembimbing/pendaftaran?status=dikirim', route('pembimbing.pendaftaran.show', Pendaftaran::where('ketua_id', $user('raka')->id)->sole()), '/pembimbing/magang?semua=1', route('pembimbing.magang.show', $magang)],
             'hendra' => ['/pembimbing', route('pembimbing.magang.show', $magang), route('laporan.show', $magang)],
-            'admin' => ['/admin', '/admin/magang', '/admin/instansi', '/admin/aturan-absen', '/admin/tim', '/admin/pengguna', '/admin/pengguna?cari=sari', '/admin/ulasan', '/profil'],
+            'admin' => ['/admin', '/admin/magang', '/admin/instansi', '/admin/aturan-absen', '/admin/tim', '/admin/pengguna', '/admin/pengguna?cari=sari', '/admin/pengguna/create', "/admin/pengguna/{$sari->id}/edit", '/admin/ulasan', '/profil'],
         ];
 
         foreach ($halaman as $nama => $daftar) {

@@ -9,11 +9,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Magang;
 use App\Models\Pendaftaran;
 use App\Models\User;
+use App\Services\PembaruanService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(PembaruanService $pembaruanService): View
     {
         return view('admin.dashboard', [
             'jumlah' => [
@@ -22,6 +23,7 @@ class DashboardController extends Controller
                 'Pembimbing' => User::pembimbingAktif()->count(),
                 'Peserta terdaftar' => User::where('role', Role::Peserta)->count(),
             ],
+            'adaPembaruan' => $pembaruanService->migrasiTertunda() !== [],
             'tim' => User::pembimbingAktif()
                 ->withCount(['bimbingan' => fn ($q) => $q->where('status', StatusMagang::Aktif)])
                 ->get(),

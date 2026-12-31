@@ -38,7 +38,7 @@ Route::post('/keluar', [MasukController::class, 'destroy'])->middleware('auth')-
 | Semua role yang sudah login
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'aktif'])->group(function () {
+Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
     // Arahkan ke dashboard sesuai role: admin, pembimbing, atau peserta.
     Route::get('/dashboard', fn (Request $request) => redirect()->route($request->user()->role->value.'.dashboard'))
         ->name('dashboard');
@@ -62,7 +62,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 | Peserta
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'aktif', 'role:peserta'])->prefix('peserta')->name('peserta.')->group(function () {
+Route::middleware(['auth', 'auth.session', 'aktif', 'role:peserta'])->prefix('peserta')->name('peserta.')->group(function () {
     Route::get('/', Peserta\DashboardController::class)->name('dashboard');
 
     Route::get('/pendaftaran', [Peserta\PendaftaranController::class, 'index'])->name('pendaftaran.index');
@@ -87,7 +87,7 @@ Route::middleware(['auth', 'aktif', 'role:peserta'])->prefix('peserta')->name('p
 | Pembimbing
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->name('pembimbing.')->group(function () {
+Route::middleware(['auth', 'auth.session', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->name('pembimbing.')->group(function () {
     Route::get('/', Pembimbing\DashboardController::class)->name('dashboard');
 
     Route::get('/pendaftaran', [Pembimbing\PendaftaranController::class, 'index'])->name('pendaftaran.index');
@@ -106,7 +106,7 @@ Route::middleware(['auth', 'aktif', 'role:pembimbing'])->prefix('pembimbing')->n
 | Admin
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'aktif', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'auth.session', 'aktif', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
     // Data instansi, aturan absen, dan tim pembimbing
@@ -115,13 +115,12 @@ Route::middleware(['auth', 'aktif', 'role:admin'])->prefix('admin')->name('admin
     Route::get('/aturan-absen', [Admin\AturanAbsenController::class, 'edit'])->name('aturan-absen.edit');
     Route::put('/aturan-absen', [Admin\AturanAbsenController::class, 'update'])->name('aturan-absen.update');
     Route::get('/tim', [Admin\TimController::class, 'index'])->name('tim.index');
-    Route::post('/tim', [Admin\TimController::class, 'store'])->name('tim.store');
 
     Route::get('/magang', [Admin\MagangController::class, 'index'])->name('magang.index');
     Route::put('/magang/{magang}', [Admin\MagangController::class, 'update'])->name('magang.update');
 
-    Route::get('/pengguna', [Admin\PenggunaController::class, 'index'])->name('pengguna.index');
-    Route::put('/pengguna/{pengguna}', [Admin\PenggunaController::class, 'update'])->name('pengguna.update');
+    Route::resource('pengguna', Admin\PenggunaController::class)->except('show');
+    Route::post('/perbarui-database', Admin\PembaruanController::class)->name('pembaruan');
 
     Route::get('/ulasan', [Admin\UlasanController::class, 'index'])->name('ulasan.index');
     Route::put('/ulasan/{ulasan}', [Admin\UlasanController::class, 'update'])->name('ulasan.update');

@@ -57,7 +57,7 @@ Buka filenya satu per satu sesuai urutan ini.
 | No | Modul | Baca dulu | Yang dipelajari |
 |---|---|---|---|
 | 1 | Login dan role | `Auth/MasukController`, `CekRole` | Session, middleware |
-| 2 | Instansi dan tim | `Admin/InstansiController`, `Admin/TimController`, `Instansi::utama` | Tabel satu baris, form edit |
+| 2 | Instansi dan tim | `Admin/InstansiController`, `Admin/PenggunaController`, `Instansi::utama` | Tabel satu baris, CRUD akun |
 | 3 | Pendaftaran | `Peserta/PendaftaranController`, `PendaftaranService::kirim` | Upload file, transaction |
 | 4 | Seleksi | `Pembimbing/PendaftaranController`, `StatusPendaftaran::bisaPindahKe` | Alur status, policy, lock |
 | 5 | Absen | `Peserta/AbsensiController`, `AbsensiService` | Service, tanggal, jarak |

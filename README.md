@@ -9,7 +9,7 @@ Web magang open source untuk satu instansi. Peserta mendaftar, absen, dan mengis
 | Daftar sendiri atau berkelompok | Seleksi dan jadwal wawancara | Atur data instansi, buka/tutup pendaftaran |
 | Lihat syarat dan alur magang | Terima, lalu tentukan pembimbing | Atur lokasi, jam, dan hari WFH |
 | Lacak status pendaftaran | Pantau absen, komentari logbook | Tambah pembimbing dan pindahkan bimbingan |
-| Absen dengan kamera dan lokasi | Beri nilai | Kelola pengguna |
+| Absen dengan kamera dan lokasi | Beri nilai | Kelola akun: role, password, status |
 | Logbook, nilai, laporan PDF | | Moderasi ulasan |
 | Ulas tempat magang | | |
 
@@ -93,6 +93,14 @@ php artisan admin:buat
 ```
 
 Untuk memperbarui: `git pull && bash deploy.sh`.
+
+### Hosting tanpa terminal, deploy otomatis
+
+Untuk hosting seperti InfinityFree, setiap perubahan di branch `main` bisa dites lalu dikirim sendiri oleh GitHub Actions ([deploy.yml](.github/workflows/deploy.yml)). Hanya file yang berubah yang dikirim, dan `.env` di server tidak disentuh.
+
+1. Lakukan pemasangan pertama secara manual, termasuk `.env` dan databasenya.
+2. Isi secret `FTP_USERNAME` dan `FTP_PASSWORD` di **Settings > Secrets and variables > Actions**.
+3. Kalau ada perubahan database, tombol **Perbarui sekarang** muncul di beranda admin.
 
 ## Sebelum dipakai sungguhan
 

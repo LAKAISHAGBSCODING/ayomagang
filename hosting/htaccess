@@ -1,0 +1,3 @@
+# Semua permintaan diarahkan ke folder public, jadi .env dan kode tidak bisa dibuka dari luar.
+RewriteEngine On
+RewriteRule (.*) /public/$1 [L]

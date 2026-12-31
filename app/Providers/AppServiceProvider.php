@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Instansi;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
@@ -15,6 +16,11 @@ use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(Migrator::class, fn ($app) => $app->make('migrator'));
+    }
+
     public function boot(): void
     {
         // Saat development, langsung error kalau ada query N+1 atau kolom yang salah ketik.

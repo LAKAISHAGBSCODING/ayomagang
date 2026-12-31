@@ -24,7 +24,7 @@ class InstansiTest extends TestCase
         $admin = $this->buatUser(Role::Admin);
         $magang = $this->buatMagang();
 
-        $this->actingAs($admin)->post(route('admin.tim.store'), ['name' => 'Pembimbing Dua', 'email' => 'dua@example.com', 'password' => 'rahasia123'])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->post(route('admin.pengguna.store'), ['name' => 'Pembimbing Dua', 'email' => 'dua@example.com', 'password' => 'rahasia123', 'role' => 'pembimbing', 'is_aktif' => 1])->assertSessionHasNoErrors();
         $dua = User::where('email', 'dua@example.com')->sole();
         $this->assertTrue($dua->isPembimbing());
 

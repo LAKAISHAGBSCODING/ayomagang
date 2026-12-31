@@ -1,4 +1,12 @@
 <x-layouts.app judul="Beranda">
+    @if ($adaPembaruan)
+        <form method="POST" action="{{ route('admin.pembaruan') }}" class="mb-5 flex flex-wrap items-center gap-4 rounded-3xl bg-kuning-muda p-5 text-kuning-tua">
+            @csrf
+            <p class="min-w-52 flex-1"><strong class="block">Database perlu diperbarui</strong>Ada fitur baru yang butuh perubahan database. Data yang sudah ada tidak dihapus.</p>
+            <button class="tombol tombol-abu">Perbarui sekarang</button>
+        </form>
+    @endif
+
     <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         @foreach ($jumlah as $label => $angka)
             <div class="kartu p-6"><dt class="text-redup">{{ $label }}</dt><dd class="text-4xl font-bold tabular-nums tracking-tight">{{ $angka }}</dd></div>

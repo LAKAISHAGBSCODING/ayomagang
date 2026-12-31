@@ -8,6 +8,7 @@ use App\Models\Instansi;
 use App\Models\Magang;
 use App\Models\Pendaftaran;
 use App\Models\User;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +29,14 @@ abstract class TestCase extends BaseTestCase
         $this->travelTo('2027-02-01 07:50:00');
 
         Instansi::utama()->update(['latitude' => -6.9147, 'longitude' => 107.6098, 'hari_wfh' => [5]]);
+    }
+
+    /** Berganti akun di tengah tes: sidik password akun sebelumnya dilupakan dulu. */
+    public function actingAs(Authenticatable $user, $guard = null)
+    {
+        $this->app['session']->forget('password_hash_web');
+
+        return parent::actingAs($user, $guard);
     }
 
     protected function buatUser(Role $role, array $data = []): User
