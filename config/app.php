@@ -65,6 +65,9 @@ return [
     |
     */
 
+    // Password akun contoh. Di production wajib diisi sendiri sebelum memasang data contoh.
+    'contoh_password' => env('CONTOH_PASSWORD'),
+
     'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
 
     /*

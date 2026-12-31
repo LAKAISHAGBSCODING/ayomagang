@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -16,6 +17,11 @@ class AppServiceProvider extends ServiceProvider
     {
         // Saat development, langsung error kalau ada query N+1 atau kolom yang salah ketik.
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Hosting sering menaruh https di depan PHP, jadi link dibuat https sesuai APP_URL.
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceHttps();
+        }
 
         // Maksimal 6 kali coba login per menit, dihitung per email dan alamat IP.
         RateLimiter::for('masuk', fn (Request $request) => Limit::perMinute(6)

@@ -18,7 +18,7 @@ Platform magang open source. Peserta mencari lowongan, melamar, absen, dan mengi
 - PHP 8.3 atau lebih baru
 - MySQL 8 atau MariaDB 10.6 ke atas
 - Composer
-- Node.js 20.19 atau 22.12 ke atas (untuk membangun tampilan)
+- Node.js 20.19 atau 22.12 ke atas (hanya kalau mau mengubah tampilan)
 
 ## Pasang di Laragon
 
@@ -40,11 +40,9 @@ Platform magang open source. Peserta mencari lowongan, melamar, absen, dan mengi
    php artisan migrate --seed
    ```
 
-4. Bangun tampilannya, lalu jalankan:
+4. Jalankan:
 
    ```bash
-   npm install
-   npm run build
    php artisan serve
    ```
 
@@ -79,10 +77,28 @@ php artisan test      # tes otomatis, memakai SQLite di memori
 vendor/bin/pint       # merapikan format kode
 ```
 
+Hasil `npm run build` ikut disimpan di repo, supaya hosting tidak perlu Node.js. Jalankan lagi setiap selesai mengubah tampilan.
+
+## Pasang di hosting
+
+Cocok untuk hosting yang punya SSH, PHP 8.3+, dan MySQL. Arahkan folder web ke `ayomagang/public`, bukan ke `ayomagang`.
+
+```bash
+git clone https://github.com/LAKAISHAGBSCODING/ayomagang.git
+cd ayomagang
+cp .env.example .env
+nano .env                # isi APP_ENV, APP_DEBUG, APP_URL, dan DB_*
+bash deploy.sh
+php artisan admin:buat
+```
+
+Untuk memperbarui: `git pull && bash deploy.sh`.
+
 ## Sebelum dipakai sungguhan
 
 - Isi `APP_ENV=production` dan `APP_DEBUG=false`, lalu pakai https.
-- Jangan jalankan seeder. Buat akun admin lewat `php artisan tinker`.
+- Buat akun admin dengan `php artisan admin:buat`.
+- Data contoh hanya bisa dipasang kalau `CONTOH_PASSWORD` di `.env` sudah diisi password sendiri.
 - Cadangkan database dan folder `storage/app/private`. CV, surat, dan foto absen ada di sana.
 - Belum ada lupa password dan notifikasi email.
 

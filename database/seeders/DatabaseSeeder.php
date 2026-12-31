@@ -10,8 +10,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        if (app()->isProduction()) {
-            $this->command->error('Data contoh memakai password yang diketahui umum, jadi tidak boleh dipasang di production.');
+        if (app()->isProduction() && strlen((string) config('app.contoh_password')) < 12) {
+            $this->command->error('Isi CONTOH_PASSWORD di .env dulu, minimal 12 karakter. Password bawaan diketahui umum.');
 
             return;
         }
@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => 'password',
+            'password' => config('app.contoh_password') ?: 'password',
             'role' => Role::Admin,
         ]);
 

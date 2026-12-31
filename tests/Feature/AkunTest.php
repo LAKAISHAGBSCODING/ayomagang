@@ -45,4 +45,15 @@ class AkunTest extends TestCase
         $this->actingAs($peserta->fresh())->get('/peserta')->assertRedirect(route('masuk'));
         $this->assertGuest();
     }
+
+    public function test_admin_dibuat_dari_terminal(): void
+    {
+        $this->artisan('admin:buat')
+            ->expectsQuestion('Nama', 'Kepala Admin')
+            ->expectsQuestion('Email', 'kepala@example.com')
+            ->expectsQuestion('Password (minimal 10 karakter, tidak terlihat saat diketik)', 'sangat-rahasia')
+            ->assertSuccessful();
+
+        $this->assertTrue(User::where('email', 'kepala@example.com')->sole()->isAdmin());
+    }
 }

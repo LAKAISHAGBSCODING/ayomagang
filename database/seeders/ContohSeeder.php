@@ -29,7 +29,7 @@ class ContohSeeder extends Seeder
         $this->perusahaan('Samudra Logistik', 'Logistik', 'Surabaya', 'Dimas Prakoso', 'dimas@example.com', 'menunggu');
 
         $hendra = User::create([
-            'name' => 'Hendra Gunawan', 'email' => 'hendra@example.com', 'password' => 'password',
+            'name' => 'Hendra Gunawan', 'email' => 'hendra@example.com', 'password' => $this->password(),
             'role' => Role::Pembimbing, 'perusahaan_id' => $awan->id,
         ]);
 
@@ -74,10 +74,15 @@ class ContohSeeder extends Seeder
         $this->lamaran($data, [$mega], 'wawancara', today()->addDays(14), today()->addDays(134));
     }
 
+    private function password(): string
+    {
+        return config('app.contoh_password') ?: 'password';
+    }
+
     /** @param array{0: float, 1: float}|null $lokasi */
     private function perusahaan(string $nama, string $bidang, string $kota, string $pemilik, string $email, string $status, ?array $lokasi = null): Perusahaan
     {
-        $user = User::create(['name' => $pemilik, 'email' => $email, 'password' => 'password', 'role' => Role::Pembimbing]);
+        $user = User::create(['name' => $pemilik, 'email' => $email, 'password' => $this->password(), 'role' => Role::Pembimbing]);
 
         $perusahaan = Perusahaan::create([
             'pemilik_id' => $user->id,
@@ -124,7 +129,7 @@ class ContohSeeder extends Seeder
 
     private function peserta(string $nama, string $email, string $jurusan): User
     {
-        $user = User::create(['name' => $nama, 'email' => $email, 'password' => 'password', 'role' => Role::Peserta]);
+        $user = User::create(['name' => $nama, 'email' => $email, 'password' => $this->password(), 'role' => Role::Peserta]);
 
         $cv = 'cv/contoh-'.Str::slug($nama).'.pdf';
         Storage::put($cv, $this->pdf("CV contoh {$nama}"));
