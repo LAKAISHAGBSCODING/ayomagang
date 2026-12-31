@@ -16,6 +16,10 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+# Xdebug bawaan mesin GitHub bentrok dengan validasi tanggal Laravel.
+env:
+  XDEBUG_MODE: 'off'
+
 jobs:
   tes:
     runs-on: ubuntu-24.04
